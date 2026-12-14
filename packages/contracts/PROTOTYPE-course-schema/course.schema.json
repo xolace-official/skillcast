@@ -1,0 +1,310 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Two or three sentences: what someone will be able to do after this Course"
+    },
+    "skillType": {
+      "type": "string",
+      "enum": [
+        "best-practices",
+        "workflow",
+        "reference",
+        "design",
+        "other"
+      ],
+      "description": "best-practices: principles for doing something well. workflow: steps to run a process. reference: facts/APIs to look up. design: aesthetic or product judgement. other: none fit."
+    },
+    "rules": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "kebab-case slug, unique among its kind in this Course, stable across regenerations if the content is the same"
+          },
+          "statement": {
+            "type": "string",
+            "description": "The principle as one imperative sentence"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why it holds, 1–3 sentences, faithful to the Skill"
+          },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "description": "Source file path relative to the Skill folder, exactly as given in the prompt, e.g. 'SKILL.md' or 'references/mocking.md'"
+                },
+                "fromLine": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "toLine": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "file",
+                "fromLine",
+                "toLine"
+              ],
+              "additionalProperties": false,
+              "description": "Where in a Source file this content comes from (1-based, inclusive line numbers as numbered in the prompt)"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "statement",
+          "rationale",
+          "sources"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "modules": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "kebab-case slug, unique among its kind in this Course, stable across regenerations if the content is the same"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "lessons": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "description": "kebab-case slug, unique among its kind in this Course, stable across regenerations if the content is the same"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "One sentence for the course overview"
+                },
+                "blocks": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "prose"
+                          },
+                          "markdown": {
+                            "type": "string",
+                            "description": "Paragraphs, lists, **bold**, `inline code`. Never fenced code: use a code block."
+                          },
+                          "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "file": {
+                                  "type": "string",
+                                  "description": "Source file path relative to the Skill folder, exactly as given in the prompt, e.g. 'SKILL.md' or 'references/mocking.md'"
+                                },
+                                "fromLine": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "toLine": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "file",
+                                "fromLine",
+                                "toLine"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Where in a Source file this content comes from (1-based, inclusive line numbers as numbered in the prompt)"
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "markdown",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "code"
+                          },
+                          "language": {
+                            "type": "string",
+                            "description": "e.g. typescript, bash, yaml"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "verdict": {
+                            "type": "string",
+                            "enum": [
+                              "good",
+                              "bad",
+                              "neutral"
+                            ],
+                            "description": "Whether the Skill presents this as an example to follow, to avoid, or neither"
+                          },
+                          "caption": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "sources": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "file": {
+                                  "type": "string",
+                                  "description": "Source file path relative to the Skill folder, exactly as given in the prompt, e.g. 'SKILL.md' or 'references/mocking.md'"
+                                },
+                                "fromLine": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "toLine": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "file",
+                                "fromLine",
+                                "toLine"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Where in a Source file this content comes from (1-based, inclusive line numbers as numbered in the prompt)"
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "language",
+                          "code",
+                          "verdict",
+                          "caption",
+                          "sources"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "rule"
+                          },
+                          "ruleId": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                            "description": "id of a Rule in course.rules; its sources are the Rule's"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ruleId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "listeningScript": {
+                  "type": "object",
+                  "properties": {
+                    "sections": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The Lesson rewritten to be heard, split at paragraph boundaries into sections of at most 4,000 characters. Plain spoken text: no markdown, no code read out symbol by symbol."
+                    }
+                  },
+                  "required": [
+                    "sections"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "summary",
+                "blocks",
+                "listeningScript"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "lessons"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "skillType",
+    "rules",
+    "modules"
+  ],
+  "additionalProperties": false
+}

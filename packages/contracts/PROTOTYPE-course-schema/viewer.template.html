@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Course schema</title>
+<style>
+  :root { --accent: #4f46e5; --ink: #1a1a1f; --muted: #6b6b76; --line: #e6e6ea; --bg: #fafafb; --good: #15803d; --bad: #b91c1c; --hl: #fff4c2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 20px 28px 0; background: #fff; border-bottom: 1px solid var(--line); }
+  header .tag { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  header h1 { margin: 4px 0 4px; font-size: 22px; }
+  header p { margin: 0 0 14px; color: var(--muted); max-width: 900px; }
+  nav { display: flex; gap: 4px; }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 0.9fr); min-height: calc(100vh - 140px); }
+  main.wide { grid-template-columns: minmax(0, 1fr); }
+  aside, section, .src { padding: 20px 24px; overflow: auto; max-height: calc(100vh - 140px); }
+  aside { border-right: 1px solid var(--line); background: #fff; }
+  .src { border-left: 1px solid var(--line); background: #fff; }
+  .mod { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+  .mod:first-child { margin-top: 0; }
+  .lesson-link { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; padding: 6px 8px; border-radius: 6px; cursor: pointer; color: var(--ink); }
+  .lesson-link.on { background: #eef0ff; color: var(--accent); font-weight: 600; }
+  .lesson-link small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .block { position: relative; margin: 0 0 16px; padding: 2px 0 2px 14px; border-left: 3px solid transparent; }
+  .block:hover { border-left-color: var(--line); }
+  .block.sel { border-left-color: var(--accent); }
+  .block p { margin: 0 0 8px; }
+  .block ul { margin: 0 0 8px; padding-left: 20px; }
+  code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: #f1f1f4; padding: 1px 4px; border-radius: 4px; }
+  pre { margin: 0; padding: 12px 14px; background: #16161d; color: #e9e9f0; border-radius: 8px; overflow: auto; font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+  .codehead { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .verdict { font-weight: 700; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; }
+  .verdict.good { color: var(--good); background: #e8f6ec; } .verdict.bad { color: var(--bad); background: #fdecec; } .verdict.neutral { color: var(--muted); background: #f1f1f4; }
+  .rule { background: #f5f5ff; border: 1px solid #dcdcfb; border-radius: 10px; padding: 12px 14px; }
+  .rule .label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .rule .st { font-weight: 600; margin: 2px 0 4px; }
+  .rule .why { color: var(--muted); font-size: 14px; }
+  .chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 1px 9px; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); cursor: pointer; }
+  .chip:hover, .chip.on { border-color: var(--accent); color: var(--accent); }
+  .srcfile { font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; }
+  .ln { display: grid; grid-template-columns: 34px 1fr; }
+  .ln span:first-child { color: #b0b0ba; text-align: right; padding-right: 10px; user-select: none; }
+  .ln.hl { background: var(--hl); }
+  .srchead { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .muted { color: var(--muted); }
+  .stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: -8px 0 18px; }
+  .stats b { color: var(--ink); }
+  .listen p { margin: 0 0 12px; }
+  .section-tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 18px 0 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
+  .pill.ok { background: #e8f6ec; color: var(--good); } .pill.no { background: #fdecec; color: var(--bad); }
+  .err { font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--bad); margin: 6px 0 0; padding-left: 16px; }
+  .warn { font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: #92400e; }
+  .tree { font: 13px/1.7 ui-monospace, Menlo, monospace; }
+  .tree .k { color: var(--accent); } .tree .t { color: var(--muted); } .tree .n { color: #8a8a94; font-family: -apple-system, sans-serif; font-size: 12.5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .narrow { max-width: 980px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">Prototype · throwaway</span>
+  <h1>Course schema: what is the shape of a Course?</h1>
+  <p>One Course, hand-generated from the real <code>tdd</code> Skill, validated by the draft Zod schema. Click any block in a Lesson to see the exact Source file lines it came from. <b>Checks</b> shows what the CLI catches before upload; <b>Shape</b> shows the schema itself.</p>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+const DATA = /*__DATA__*/null;
+
+// ── Pure helpers over the Course (no DOM) ──────────────────────────────────
+const course = DATA.upload.course;
+const rulesById = Object.fromEntries(course.rules.map(r => [r.id, r]));
+const allLessons = course.modules.flatMap(m => m.lessons.map(l => ({ ...l, moduleId: m.id })));
+const blockSources = b => b.kind === "rule" ? rulesById[b.ruleId]?.sources ?? [] : b.sources;
+const lessonsTeaching = ruleId => allLessons.filter(l => l.blocks.some(b => b.kind === "rule" && b.ruleId === ruleId));
+
+// ── Page ───────────────────────────────────────────────────────────────────
+const state = { tab: "reader", lessonId: allLessons[0].id, ref: null, blockIdx: null };
+const TABS = [["reader", "Reader"], ["listen", "Listening script"], ["rules", "Rules"], ["checks", "Checks"], ["shape", "Shape"]];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function md(s) {
+  const inline = t => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  return s.split(/\n\n+/).map(p => /^- /.test(p) ? "<ul>" + p.split("\n").map(li => "<li>" + inline(li.replace(/^- /, "")) + "</li>").join("") + "</ul>" : "<p>" + inline(p) + "</p>").join("");
+}
+const refLabel = r => `${r.file}:${r.fromLine}${r.toLine !== r.fromLine ? "–" + r.toLine : ""}`;
+const chips = refs => `<div class="chips">${refs.map(r => `<button class="chip ${state.ref && refLabel(state.ref) === refLabel(r) ? "on" : ""}" data-ref='${esc(JSON.stringify(r))}'>${esc(refLabel(r))}</button>`).join("")}</div>`;
+
+function renderBlock(b, i) {
+  const sel = state.blockIdx === i ? "sel" : "";
+  if (b.kind === "prose") return `<div class="block ${sel}" data-i="${i}">${md(b.markdown)}${chips(b.sources)}</div>`;
+  if (b.kind === "code") return `<div class="block ${sel}" data-i="${i}"><div class="codehead"><span class="verdict ${b.verdict}">${b.verdict}</span>${esc(b.caption ?? "")}<span class="muted">· ${esc(b.language)}</span></div><pre>${esc(b.code)}</pre>${chips(b.sources)}</div>`;
+  const r = rulesById[b.ruleId];
+  return `<div class="block ${sel}" data-i="${i}"><div class="rule"><div class="label">Rule</div><div class="st">${esc(r.statement)}</div><div class="why">${esc(r.rationale)}</div>${chips(r.sources)}</div></div>`;
+}
+
+function sourcePane() {
+  if (!state.ref) return `<div class="srchead">Source file</div><p class="muted">Click a block or a source chip to see the lines it came from.</p>`;
+  const { file, fromLine, toLine } = state.ref;
+  const text = DATA.sources[file];
+  const man = DATA.upload.skill.sourceFiles.find(f => f.path === file);
+  const lines = text.replace(/\n$/, "").split("\n");
+  return `<div class="srchead"><b>${esc(file)}</b> · lines ${fromLine}–${toLine} of ${man.lineCount} · sha256 ${man.sha256.slice(0, 12)}…</div><div class="srcfile">${lines.map((l, i) => `<div class="ln ${i + 1 >= fromLine && i + 1 <= toLine ? "hl" : ""}" ${i + 1 === fromLine ? 'id="first-hl"' : ""}><span>${i + 1}</span><span>${esc(l) || " "}</span></div>`).join("")}</div>`;
+}
+
+function sidebar() {
+  return course.modules.map(m => `<div class="mod">${esc(m.title)}</div>` + m.lessons.map(l => `<button class="lesson-link ${l.id === state.lessonId ? "on" : ""}" data-lesson="${l.id}">${esc(l.title)}<small>${DATA.stats[l.id].readingMinutes} min read · ${DATA.stats[l.id].listeningMinutes} min listen</small></button>`).join("")).join("")
+    + `<div class="mod">Course</div><div class="muted" style="font-size:13px">${esc(course.title)}<br>Skill type: <b>${esc(course.skillType)}</b><br>${DATA.totals.rules} Rules · ${DATA.totals.lessons} Lessons</div>`;
+}
+
+function render() {
+  document.getElementById("tabs").innerHTML = TABS.map(([k, v]) => `<button class="${state.tab === k ? "on" : ""}" data-tab="${k}">${v}</button>`).join("");
+  const main = document.getElementById("main");
+  const l = allLessons.find(x => x.id === state.lessonId);
+  const s = DATA.stats[l.id];
+  if (state.tab === "reader") {
+    main.className = "";
+    main.innerHTML = `<aside>${sidebar()}</aside><section><h2>${esc(l.title)}</h2><p class="sub">${esc(l.summary)}</p>${l.blocks.map(renderBlock).join("")}</section><div class="src">${sourcePane()}</div>`;
+  } else if (state.tab === "listen") {
+    main.className = "";
+    main.innerHTML = `<aside>${sidebar()}</aside><section class="listen"><h2>${esc(l.title)}</h2><div class="stats"><span><b>${l.listeningScript.sections.length}</b> section(s)</span><span><b>${s.listeningChars.toLocaleString()}</b> characters</span><span>≈ <b>$${(s.listeningChars / 1000 * 0.08).toFixed(2)}</b> to voice (Multilingual v2)</span></div>${l.listeningScript.sections.map((sec, i) => `<div class="section-tag">Section ${i + 1} · ${sec.length.toLocaleString()} chars</div>` + sec.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")).join("")}</section><div class="src"><div class="srchead">Same Lesson as read</div>${l.blocks.map(renderBlock).join("")}</div>`;
+  } else if (state.tab === "rules") {
+    main.className = "";
+    main.innerHTML = `<aside>${sidebar()}</aside><section><h2>Rules</h2><p class="sub">A Course-level registry. Lessons place a Rule with a rule block; <code>skillcast check</code> would walk this list.</p>${course.rules.map(r => `<div class="card"><div class="muted" style="font:12px ui-monospace,Menlo,monospace">${esc(r.id)}</div><h3>${esc(r.statement)}</h3><div class="muted" style="font-size:14px">${esc(r.rationale)}</div>${chips(r.sources)}<div class="muted" style="font-size:12.5px;margin-top:6px">Taught in: ${lessonsTeaching(r.id).map(x => `<button class="chip" data-lesson="${x.id}">${esc(x.title)}</button>`).join(" ")}</div></div>`).join("")}</section><div class="src">${sourcePane()}</div>`;
+  } else if (state.tab === "checks") {
+    main.className = "wide";
+    const g = DATA.good;
+    main.innerHTML = `<section class="narrow"><h2>Checks</h2><p class="sub">Zod parses the upload; <code>checkCourse()</code> runs the checks JSON Schema can't express. The CLI runs both before upload (feeding errors back to the model for a repair try); Convex runs both again.</p>
+      <div class="card"><h3><span class="pill ${g.zod.length + g.findings.filter(f => f.level === "error").length ? "no" : "ok"}">${g.zod.length + g.findings.filter(f => f.level === "error").length ? "fails" : "valid"}</span> &nbsp;The tdd Course as written</h3>${g.findings.filter(f => f.level === "warning").map(f => `<div class="warn">warning · ${esc(f.where)}: ${esc(f.message)}</div>`).join("") || '<div class="muted">No warnings.</div>'}</div>
+      <h2 style="margin-top:26px">Broken Courses</h2><p class="sub">Each case changes one thing in a copy of the good Course and runs the same validation.</p>
+      ${DATA.results.map(r => { const errs = [...r.zod.map(z => "zod · " + z), ...r.findings.filter(f => f.level === "error").map(f => f.where + ": " + f.message)]; return `<div class="card"><h3><span class="pill ${errs.length ? "ok" : "no"}">${errs.length ? "caught" : "missed"}</span> &nbsp;${esc(r.title)}</h3><div class="muted" style="font-size:14px">${esc(r.what)}</div><ul class="err">${errs.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>`; }).join("")}</section>`;
+  } else {
+    main.className = "wide";
+    const T = DATA.totals;
+    main.innerHTML = `<section><h2>Shape</h2><p class="sub">Two layers: what the model returns, and the envelope the CLI uploads.</p><div class="grid2"><div>
+<div class="card tree">
+<div><span class="k">CourseUpload</span> <span class="n">CLI → Convex. Convex validates this.</span></div>
+<div>├ schemaVersion <span class="t">1</span></div>
+<div>├ skill <span class="n">computed by the CLI, never by the model</span></div>
+<div>│ ├ name, description <span class="t">frontmatter</span></div>
+<div>│ ├ contentHash <span class="t">sha256</span> <span class="n">over sorted (path, sha256)</span></div>
+<div>│ └ sourceFiles[] <span class="t">{path, sha256, lineCount, bytes}</span> <span class="n">no file text</span></div>
+<div>├ generator <span class="t">{provider, providerVersion, model, cliVersion, generatedAt}</span></div>
+<div>└ course <span class="k">GeneratedCourse</span> <span class="n">what <code>claude -p --json-schema</code> returns</span></div>
+<div>&nbsp;&nbsp;├ title, summary</div>
+<div>&nbsp;&nbsp;├ skillType <span class="t">best-practices | workflow | reference | design | other</span></div>
+<div>&nbsp;&nbsp;├ rules[] <span class="t">{id, statement, rationale, sources[≥1]}</span></div>
+<div>&nbsp;&nbsp;└ modules[] <span class="t">{id, title, summary}</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;└ lessons[] <span class="t">{id, title, summary}</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ blocks[] <span class="n">one of:</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ ├ prose <span class="t">{markdown, sources[≥1]}</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ ├ code <span class="t">{language, code, verdict, caption, sources[≥1]}</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ └ rule <span class="t">{ruleId}</span> <span class="n">sources come from the Rule</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ listeningScript <span class="t">{sections: string[]}</span> <span class="n">≤ 4,000 chars each</span></div>
+<div style="margin-top:8px"><span class="k">SourceRef</span> <span class="t">{file, fromLine, toLine}</span> <span class="n">1-based, inclusive</span></div>
+</div>
+<div class="card"><h3>This Course in numbers</h3><div class="muted" style="font-size:14px">${T.modules} Modules · ${T.lessons} Lessons · ${T.rules} Rules<br>Source files: ${DATA.upload.skill.sourceFiles.length} (${T.sourceChars.toLocaleString()} chars)<br>Generated JSON: ${T.generatedJsonChars.toLocaleString()} chars ≈ ${T.approxOutputTokens.toLocaleString()} output tokens<br>Listening scripts: ${T.listeningChars.toLocaleString()} chars ≈ $${(T.listeningChars / 1000 * 0.08).toFixed(2)} to voice all of it<br>JSON Schema sent to the model: ${T.jsonSchemaChars.toLocaleString()} chars</div></div>
+</div><div><div class="card"><h3>JSON Schema (draft-7) passed to <code>--json-schema</code></h3><pre style="max-height:70vh">${esc(DATA.jsonSchema)}</pre></div></div></div></section>`;
+  }
+  const hl = document.getElementById("first-hl");
+  if (hl) hl.scrollIntoView({ block: "center" });
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-lesson],[data-ref],.block");
+  if (!t) return;
+  if (t.dataset.tab) { state.tab = t.dataset.tab; state.ref = null; state.blockIdx = null; }
+  else if (t.dataset.lesson) { state.lessonId = t.dataset.lesson; state.ref = null; state.blockIdx = null; if (state.tab === "rules") state.tab = "reader"; }
+  else if (t.dataset.ref) { state.ref = JSON.parse(t.dataset.ref); const b = t.closest(".block"); state.blockIdx = b ? +b.dataset.i : null; }
+  else if (t.classList.contains("block")) { const l = allLessons.find(x => x.id === state.lessonId); state.blockIdx = +t.dataset.i; state.ref = blockSources(l.blocks[state.blockIdx])[0] ?? null; }
+  render();
+});
+render();
+</script>
+</body>
+</html>
