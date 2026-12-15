@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE · Listening scripts</title>
+<style>
+  :root { --bg:#faf9f7; --fg:#1d1d1f; --mute:#6e6e73; --line:#e3e1dc; --card:#fff; --accent:#3a5bd9; --good:#1f8a4c; --bad:#c2410c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:20px 28px 8px; }
+  header h1 { margin:0 0 4px; font-size:19px; }
+  header p { margin:0; color:var(--mute); max-width:900px; }
+  .banner { background:#fff4d6; border:1px solid #f0d58a; padding:6px 10px; border-radius:6px; display:inline-block; font-size:13px; margin-bottom:10px; }
+  nav { display:flex; gap:6px; padding:12px 28px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav button { border:1px solid var(--line); background:var(--card); padding:7px 12px; border-radius:8px; cursor:pointer; font:inherit; font-size:14px; }
+  nav button.on { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:24px; padding:20px 28px 60px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); margin:0 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .lesson h3 { margin:0 0 4px; font-size:20px; }
+  .lesson .sum { color:var(--mute); margin:0 0 14px; }
+  .why { font-size:12.5px; color:var(--accent); margin-bottom:10px; }
+  .blk { margin:12px 0; }
+  .blk code { background:#f1efe9; padding:1px 4px; border-radius:4px; font-size:13px; }
+  pre { background:#1e1e24; color:#e8e8ef; padding:12px 14px; border-radius:8px; overflow:auto; font-size:12.5px; margin:4px 0 0; }
+  .cap { font-size:12.5px; color:var(--mute); }
+  .cap b.good { color:var(--good); } .cap b.bad { color:var(--bad); }
+  .rule { border-left:3px solid var(--accent); background:#eef1fd; padding:8px 12px; border-radius:0 8px 8px 0; }
+  .rule b { font-size:11px; letter-spacing:.06em; color:var(--accent); display:block; }
+  table { border-collapse:collapse; font-size:13px; } td,th { border:1px solid var(--line); padding:3px 7px; text-align:left; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .tabs button { border:1px solid var(--line); background:var(--card); padding:6px 11px; border-radius:999px; cursor:pointer; font:inherit; font-size:13.5px; }
+  .tabs button.on { background:var(--fg); color:#fff; border-color:var(--fg); }
+  .tabs button .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--good); margin-left:6px; vertical-align:middle; }
+  .blurb { color:var(--mute); font-size:13.5px; margin:0 0 10px; }
+  .meta { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--mute); margin-bottom:12px; }
+  .meta span b { color:var(--fg); font-weight:600; }
+  .script p { margin:0 0 12px; font-size:16px; line-height:1.65; }
+  .clip { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:#fcfcfb; }
+  .clip .l { font-size:13px; font-weight:600; margin-bottom:6px; }
+  .clip .m { font-size:12px; color:var(--mute); margin-top:4px; }
+  audio { width:100%; }
+  .section-break { border:0; border-top:1px dashed var(--accent); margin:14px 0; position:relative; }
+  .extra h2 { margin-top:26px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="banner">PROTOTYPE · throwaway · for ticket "What does a Listening script sound like for a Lesson with code?"</div>
+  <h1>Listening scripts: how should code, paths, tables and trees sound?</h1>
+  <p>Three real Lessons, each rewritten three ways by <code>claude -p --json-schema</code>. Read the Lesson on the left as the app's reader would show it, then read or play each script on the right. Voice: Matilda. Green dot means audio exists.</p>
+</header>
+<nav id="nav"></nav>
+<main>
+  <section><h2>Lesson (reader view)</h2><div class="card lesson" id="lesson"></div></section>
+  <section><h2>Listening script</h2><div class="card" id="right"></div>
+    <div class="extra" id="extra"></div></section>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md = s => {
+  if (/^\|/.test(s)) {
+    const rows = s.split('\n').filter(r => !/^\|[-| ]+\|$/.test(r)).map(r => r.split('|').slice(1,-1).map(c => inline(c.trim())));
+    return '<table>' + rows.map((r,i) => '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table>';
+  }
+  return s.split(/\n\n+/).map(p => p.startsWith('- ') ? '<ul>' + p.split('\n').map(li => `<li>${inline(li.slice(2))}</li>`).join('') + '</ul>' : `<p>${inline(p)}</p>`).join('');
+};
+const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+let cur = { lesson: DATA.lessons[0].id, policy: 'conversational' };
+
+function render() {
+  const L = DATA.lessons.find(l => l.id === cur.lesson);
+  document.getElementById('nav').innerHTML = DATA.lessons.map(l =>
+    `<button class="${l.id===cur.lesson?'on':''}" onclick="cur.lesson='${l.id}';render()">${esc(l.skill)} · ${esc(l.title)}</button>`).join('');
+  document.getElementById('lesson').innerHTML = `<div class="why">Tests: ${esc(L.why)}</div><h3>${esc(L.title)}</h3><p class="sum">${esc(L.summary)}</p>` +
+    L.blocks.map(b => b.kind === 'prose' ? `<div class="blk">${md(b.markdown)}</div>`
+      : b.kind === 'code' ? `<div class="blk"><div class="cap"><b class="${b.verdict}">${b.verdict.toUpperCase()}</b> · ${esc(b.caption)}</div><pre>${esc(b.code)}</pre></div>`
+      : `<div class="blk rule"><b>RULE</b>${inline(b.statement)}</div>`).join('');
+
+  const tabs = Object.entries(DATA.policies).map(([id, p]) => {
+    const has = DATA.audio.some(a => a.id.startsWith(prefix(L.id)) && a.id.includes('.' + id + '.'));
+    return `<button class="${id===cur.policy?'on':''}" onclick="cur.policy='${id}';render()">${p.label}${has?'<span class="dot"></span>':''}</button>`;
+  });
+  if (L.handWritten) tabs.push(`<button class="${cur.policy==='hand'?'on':''}" onclick="cur.policy='hand';render()">Hand-written (Course schema prototype)</button>`);
+  let body;
+  if (cur.policy === 'hand') {
+    const t = L.handWritten.join('\n\n');
+    body = `<p class="blurb">Written by hand for the Course schema prototype. Shown for comparison; not voiced.</p><div class="meta"><span><b>${t.length}</b> characters</span></div><div class="script">${t.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  } else {
+    const S = DATA.scripts.find(s => s.lesson === L.id && s.policy === cur.policy);
+    const clips = DATA.audio.filter(a => a.id.startsWith(prefix(L.id)) && a.id.includes('.' + cur.policy + '.'));
+    const mins = S.chars / 900;
+    body = `<p class="blurb">${esc(DATA.policies[cur.policy].blurb)}</p>
+      <div class="meta"><span><b>${S.chars}</b> characters</span><span>about <b>${mins.toFixed(1)}</b> min spoken</span><span>voicing <b>$${(S.chars/1000*0.08).toFixed(2)}</b> on v2</span><span>written in <b>${(S.ms/1000).toFixed(0)} s</b> by ${esc(S.model||'?')}</span></div>
+      ${clips.map(clipHtml).join('')}
+      <div class="script">${S.sections.map(sec => sec.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')).join('<hr class="section-break">')}</div>`;
+  }
+  document.getElementById('right').innerHTML = `<div class="tabs">${tabs.join('')}</div>${body}`;
+  document.getElementById('extra').innerHTML = `<h2>Model comparison and other clips</h2><p class="blurb">The v4 and v4 turbo excerpts are paragraphs 3 and 4 of the Dynamic routes Conversational script. For v2, play that Lesson's clip from about 0:40.</p>` +
+    DATA.audio.filter(a => a.id.startsWith('excerpt.')).map(clipHtml).join('');
+}
+const prefix = id => ({ 'test-behavior': 'tdd', 'dynamic-and-group-routes': 'routes', 'load-checklist-and-pull-metadata': 'preflight' })[id];
+const clipHtml = a => `<div class="clip"><div class="l">${esc(a.label)}</div>${a.file ? `<audio controls preload="none" src="${a.file}"></audio>` : '<i>failed</i>'}
+  <div class="m">${a.parts.map((p,i) => `section ${i+1}: ${p.chars} chars, ${(p.ms/1000).toFixed(1)} s to generate, billed ${p.characterCost ?? '?'}${p.stitchedTo?.length ? ', stitched to the previous section' : ''}${p.error ? ', ERROR ' + esc(p.error) : ''}`).join(' · ')} · ${esc(a.model)}</div></div>`;
+render();
+</script>
+</body>
+</html>

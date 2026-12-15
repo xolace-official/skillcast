@@ -1,0 +1,133 @@
+[
+  {
+    "id": "routes.conversational.v2",
+    "label": "Dynamic routes · Conversational · multilingual v2",
+    "model": "eleven_multilingual_v2",
+    "sections": [
+      "Let's talk about dynamic routes and route groups. This is really about one thing: how the file names in your app directory turn into URLs.\n\nIn Expo Router, every file in the app directory is a route, and where that file sits on disk is its URL. Two naming tricks do most of the work. One is square brackets, the other is parentheses.\n\nStart with square brackets. Wrap a file name in square brackets and it becomes a dynamic segment. Whatever name you put inside the brackets becomes the name of the parameter.\n\nPicture a users folder inside the app directory. In it sits a file called id, wrapped in square brackets. That one file matches users followed by one two three, or users followed by a b c. Next to it is a folder with the same bracketed id name, and inside that folder is a posts file. That gives you a nested route under the dynamic segment, so users, then an id like one two three, then posts.\n\nNow add three dots. Put three dots inside the square brackets, in front of a name like slug, and you get a catch-all. It matches docs slash a, docs slash a slash b, and anything deeper than that.\n\nTo read the parameter on your screen, you use the hook called use local search params, and you type it with the same name as the file. So for the file named id in square brackets, you ask use local search params for a value called id, typed as a string. That's the pattern to follow: the parameter name matches the file name.\n\nHere's the first rule. Never name a route file with parentheses around its name, like foo in parentheses as the file itself. Instead, make a folder named foo in parentheses and put an index file inside it. Once more: parentheses go on the folder, never on the route file.\n\nSo what do parentheses actually do? They make a group. A group is a folder that organizes routes and can carry its own layout, but it never shows up in the URL.\n\nPicture two groups in the app directory, one called auth and one called main, each name wrapped in parentheses. The auth group holds a login file and a register file, and their URLs are simply slash login and slash register. The main group holds an index file, which is the root URL, just a single slash, and a settings file, which lives at slash settings. Notice that neither auth nor main appears anywhere in those URLs. Groups keep your URLs clean.\n\nAnd here's the second rule. Keep only route files and underscore layout files in the app directory. Components, types and utilities go in their own directories, such as a components folder and a utils folder. In short: the app directory is for routes and layouts, and nothing else."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/routes.conversational.v2.mp3",
+    "parts": [
+      {
+        "chars": 2600,
+        "ms": 9563,
+        "requestId": "IEeh0JAgjWFV9BZhoVkX",
+        "characterCost": "2600",
+        "bytes": 2891484,
+        "stitchedTo": []
+      }
+    ]
+  },
+  {
+    "id": "preflight.hybrid.v2",
+    "label": "Checklist and metadata · Hybrid · multilingual v2",
+    "model": "eleven_multilingual_v2",
+    "sections": [
+      "Load the right checklist, then pull metadata.\n\nIn this lesson you pick the guideline checklists that apply to your kind of app. Then you pull your App Store metadata with the A S C command line tool, so the rules have something to inspect.\n\nA preflight starts by deciding which App Store guidelines apply. The checklists live in a folder called by app type, inside the guidelines folder of the skill's references. Always start with the checklist for every app, called all apps. Then add the one for your kind of app.\n\nEach checklist is a markdown file named after the app type, and they all sit side by side in that same folder. Beyond the all apps checklist, there is one for subscriptions and in-app purchases, and one for social apps and user-generated content. There is one for the Kids category, one for health and fitness, and one for games. There is one for macOS apps. There is one for AI and generative AI apps, one for crypto and finance, and one for VPN apps.\n\nNext, pull the latest metadata with the A S C tool. It writes your app info as JSON files into an app info folder inside a metadata folder. It writes each version's localizations as JSON files into a version folder, under a subfolder named after that version number. That is the layout every rule assumes.\n\nThe pull itself is a single command. You give it your app's I D, the version you want to review, and the metadata folder as the place to write to, and it fetches the canonical metadata JSON for that one version. The command is A S C metadata pull, with the flags dash dash app, dash dash version, and dash dash dir.\n\nNow a rule to remember. Authenticate A S C before you pull.\n\nYou have two ways to do it. The first is to run the login command, A S C auth login. The second is to set environment variables. Set your key I D and your issuer I D, which are A S C underscore KEY underscore I D, and A S C underscore ISSUER underscore I D. Then set exactly one way of supplying your private key: either a path to the key file, the key itself, or the key encoded in base 64. Those are A S C underscore PRIVATE underscore KEY underscore PATH, A S C underscore PRIVATE underscore KEY, and A S C underscore PRIVATE underscore KEY underscore B 64.\n\nAnd if you are unsure which credentials it is picking up, run A S C auth doctor.\n\nSo the rule again: authenticate first, either by logging in or with those environment variables, and check with auth doctor when in doubt.\n\nOne last point. If your metadata is in another layout, such as fastlane's metadata folder, you have two choices. Either adapt the file paths in the rule examples to match your layout, or pull the canonical A S C layout first."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/preflight.hybrid.v2.mp3",
+    "parts": [
+      {
+        "chars": 2666,
+        "ms": 9348,
+        "requestId": "SGOmjMHtXnm2xrugT7pw",
+        "characterCost": "2666",
+        "bytes": 2996392,
+        "stitchedTo": []
+      }
+    ]
+  },
+  {
+    "id": "tdd.conversational.v4.stitched",
+    "label": "Test behavior · Conversational · v4, two stitched sections",
+    "model": "eleven_v4",
+    "sections": [
+      "Test behavior, not implementation. The short version: a good test describes what the code does for its callers, and it only goes through the public interface to find out.\n\nTest-driven development is the red to green loop. You write a failing test, then make it pass. But that loop only pays off if the tests it produces are worth keeping. So the first question is a simple one. What is a good test, anyway?\n\nHere is the first rule. Test behavior through public interfaces, not implementation details.\n\nIn practice, that means testing integration style. You go through the real interfaces, not mocks of internal parts.\n\nPicture a test called \"user can checkout with valid cart.\" It creates a cart, adds a product to it, and checks out with a payment method. Then it expects the result's status to be confirmed. That's it. It only touches the cart and the checkout, the same things a real caller would use. This is a good test, because it tests observable behavior.",
+      "That brings us to the second rule. Name each test for the capability it proves, so it reads like a specification. Think back to that test name, \"user can checkout with valid cart.\" You could read it out to someone and they'd know what the system promises to do.\n\nSo, to pull it together, a good test does four things. It tests behavior that callers care about. It uses the public interface only. It survives refactors of the internals. And it describes what the code does, not how it does it.\n\nAnd the third and final rule. Make one logical assertion per test.\n\nTo recap the three rules. One, test behavior through public interfaces, not implementation details. Two, name each test for the capability it proves, so it reads like a specification. Three, make one logical assertion per test."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/tdd.conversational.v4.stitched.mp3",
+    "parts": [
+      {
+        "chars": 963,
+        "ms": 21644,
+        "requestId": "bgbf9psegHm1c8WBmXAE",
+        "characterCost": "963",
+        "bytes": 1059569,
+        "stitchedTo": []
+      },
+      {
+        "chars": 789,
+        "ms": 15845,
+        "requestId": "WIL4k4gT0Mbz2ukV9aM4",
+        "characterCost": "789",
+        "bytes": 919971,
+        "stitchedTo": [
+          "bgbf9psegHm1c8WBmXAE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "excerpt.v4",
+    "label": "Excerpt · v4",
+    "model": "eleven_v4",
+    "sections": [
+      "Start with square brackets. Wrap a file name in square brackets and it becomes a dynamic segment. Whatever name you put inside the brackets becomes the name of the parameter.\n\nPicture a users folder inside the app directory. In it sits a file called id, wrapped in square brackets. That one file matches users followed by one two three, or users followed by a b c. Next to it is a folder with the same bracketed id name, and inside that folder is a posts file. That gives you a nested route under the dynamic segment, so users, then an id like one two three, then posts."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/excerpt.v4.mp3",
+    "parts": [
+      {
+        "chars": 570,
+        "ms": 13773,
+        "requestId": "f4GeqADLvcYzXR2Q2WLv",
+        "characterCost": "570",
+        "bytes": 665434,
+        "stitchedTo": []
+      }
+    ]
+  },
+  {
+    "id": "excerpt.v4turbo",
+    "label": "Excerpt · v4 turbo (half price)",
+    "model": "eleven_v4_turbo",
+    "sections": [
+      "Start with square brackets. Wrap a file name in square brackets and it becomes a dynamic segment. Whatever name you put inside the brackets becomes the name of the parameter.\n\nPicture a users folder inside the app directory. In it sits a file called id, wrapped in square brackets. That one file matches users followed by one two three, or users followed by a b c. Next to it is a folder with the same bracketed id name, and inside that folder is a posts file. That gives you a nested route under the dynamic segment, so users, then an id like one two three, then posts."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/excerpt.v4turbo.mp3",
+    "parts": [
+      {
+        "chars": 570,
+        "ms": 3666,
+        "requestId": "bPcUAbRbtvNgaoESWXfH",
+        "characterCost": "285",
+        "bytes": 678390,
+        "stitchedTo": []
+      }
+    ]
+  },
+  {
+    "id": "excerpt.literal.v2",
+    "label": "Literal excerpt (code read line by line) · multilingual v2",
+    "model": "eleven_multilingual_v2",
+    "sections": [
+      "Here is a good example, where the parameter name matches the file name open square bracket, i d, close square bracket, dot T S X. It is five lines long. Here it is, line by line.\n\nLine one. import, open brace, useLocalSearchParams, close brace, from, double quote, expo dash router, double quote, semicolon.\n\nLine two is blank.\n\nLine three. function, Page with a capital P, open parenthesis, close parenthesis, open brace."
+    ],
+    "voice": "Matilda",
+    "file": "out/audio/excerpt.literal.v2.mp3",
+    "parts": [
+      {
+        "chars": 422,
+        "ms": 2387,
+        "requestId": "uN5IjDyBJxTANjB3kd35",
+        "characterCost": "422",
+        "bytes": 586439,
+        "stitchedTo": []
+      }
+    ]
+  }
+]

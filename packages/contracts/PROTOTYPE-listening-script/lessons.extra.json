@@ -1,0 +1,107 @@
+[
+  {
+    "skill": "expo-router",
+    "id": "dynamic-and-group-routes",
+    "title": "Dynamic routes and route groups",
+    "summary": "How file names in the app directory become URLs: square brackets for dynamic segments, parentheses for groups that leave the URL alone.",
+    "why": "File paths, file-tree diagrams and symbol-heavy names",
+    "blocks": [
+      {
+        "kind": "prose",
+        "markdown": "In Expo Router, every file in the `app` directory is a route, and its path on disk is its URL. Two naming tricks do most of the work: square brackets and parentheses.",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 5, "toLine": 6 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "Use square brackets for a dynamic segment. The file name inside the brackets becomes the parameter name:",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 14, "toLine": 16 }]
+      },
+      {
+        "kind": "code",
+        "language": "text",
+        "code": "app/\n  users/\n    [id].tsx        # Matches /users/123, /users/abc\n    [id]/\n      posts.tsx     # Matches /users/123/posts",
+        "verdict": "neutral",
+        "caption": "A dynamic segment and a nested route under it",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 18, "toLine": 24 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "Add three dots, `[...slug].tsx`, for a catch-all that matches `/docs/a`, `/docs/a/b` and anything deeper. Read the parameter with `useLocalSearchParams`, typed with the same name as the file:",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 26, "toLine": 38 }]
+      },
+      {
+        "kind": "code",
+        "language": "tsx",
+        "code": "import { useLocalSearchParams } from \"expo-router\";\n\nfunction Page() {\n  const { id } = useLocalSearchParams<{ id: string }>();\n}",
+        "verdict": "good",
+        "caption": "The parameter name matches the file name [id].tsx",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 40, "toLine": 51 }]
+      },
+      {
+        "kind": "rule",
+        "statement": "Never name a route `(foo).tsx`. Use `(foo)/index.tsx` instead.",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 7, "toLine": 7 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "Parentheses make a **group**: a folder that organizes routes and can carry its own layout, but never shows up in the URL.",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 65, "toLine": 67 }]
+      },
+      {
+        "kind": "code",
+        "language": "text",
+        "code": "app/\n  (auth)/\n    login.tsx       # URL: /login\n    register.tsx    # URL: /register\n  (main)/\n    index.tsx       # URL: /\n    settings.tsx    # URL: /settings",
+        "verdict": "neutral",
+        "caption": "Groups keep URLs clean",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 69, "toLine": 77 }]
+      },
+      {
+        "kind": "rule",
+        "statement": "Keep only route and `_layout` files in `app`. Components, types and utilities go in directories like `components/` and `utils/`.",
+        "sources": [{ "file": "references/route-structure.md", "fromLine": 10, "toLine": 11 }]
+      }
+    ]
+  },
+  {
+    "skill": "app-store-preflight",
+    "id": "load-checklist-and-pull-metadata",
+    "title": "Load the right checklist, then pull metadata",
+    "summary": "Pick the guideline checklists that apply to your kind of app, then pull App Store metadata with the asc CLI so the rules have something to inspect.",
+    "why": "Tables of paths, shell commands, env var names, brand names",
+    "blocks": [
+      {
+        "kind": "prose",
+        "markdown": "A preflight starts by deciding which App Store guidelines apply. Checklists live in `references/guidelines/by-app-type/`. Always start with `all_apps.md`, then add the one for your kind of app:",
+        "sources": [{ "file": "SKILL.md", "fromLine": 23, "toLine": 25 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "| App Type | Checklist |\n|----------|-----------|\n| Every app | `references/guidelines/by-app-type/all_apps.md` |\n| Subscriptions / IAP | `references/guidelines/by-app-type/subscription_iap.md` |\n| Social / UGC | `references/guidelines/by-app-type/social_ugc.md` |\n| Kids Category | `references/guidelines/by-app-type/kids.md` |\n| Health & Fitness | `references/guidelines/by-app-type/health_fitness.md` |\n| Games | `references/guidelines/by-app-type/games.md` |\n| macOS | `references/guidelines/by-app-type/macos.md` |\n| AI / Generative AI | `references/guidelines/by-app-type/ai_apps.md` |\n| Crypto & Finance | `references/guidelines/by-app-type/crypto_finance.md` |\n| VPN | `references/guidelines/by-app-type/vpn.md` |",
+        "sources": [{ "file": "SKILL.md", "fromLine": 27, "toLine": 38 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "Next, pull the latest metadata with the `asc` CLI. It writes app info to `./metadata/app-info/*.json` and each version's localizations to `./metadata/version/<VERSION>/*.json`, the layout every rule assumes.",
+        "sources": [{ "file": "SKILL.md", "fromLine": 42, "toLine": 55 }]
+      },
+      {
+        "kind": "code",
+        "language": "bash",
+        "code": "# Pull canonical metadata JSON for the version you want to review\nasc metadata pull --app \"<APP_ID>\" --version \"<VERSION>\" --dir ./metadata",
+        "verdict": "good",
+        "caption": "Pull metadata for one version",
+        "sources": [{ "file": "SKILL.md", "fromLine": 46, "toLine": 49 }]
+      },
+      {
+        "kind": "rule",
+        "statement": "Authenticate `asc` before pulling: run `asc auth login`, or set `ASC_KEY_ID`, `ASC_ISSUER_ID`, and one of `ASC_PRIVATE_KEY_PATH`, `ASC_PRIVATE_KEY` or `ASC_PRIVATE_KEY_B64`. Run `asc auth doctor` if unsure what it picks up.",
+        "sources": [{ "file": "SKILL.md", "fromLine": 109, "toLine": 109 }]
+      },
+      {
+        "kind": "prose",
+        "markdown": "If your metadata is in another layout, such as fastlane's `metadata/`, either adapt the file paths in the rule examples or pull the canonical `asc` layout first.",
+        "sources": [{ "file": "SKILL.md", "fromLine": 57, "toLine": 59 }]
+      }
+    ]
+  }
+]
