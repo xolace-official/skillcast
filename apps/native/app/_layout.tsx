@@ -22,6 +22,8 @@ function StackLayout() {
     <Stack screenOptions={{}}>
       <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
       <Stack.Screen name="modal" options={{ title: "Modal", presentation: "modal" }} />
+      {/* PROTOTYPE — throwaway mobile screens prototype, open skillcast://prototype-screens */}
+      <Stack.Screen name="prototype-screens" options={{ headerShown: false }} />
     </Stack>
   );
 }
