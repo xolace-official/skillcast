@@ -21,7 +21,7 @@ _Avoid_: Category, genre
 ### Course
 
 **Course**:
-The learning material generated from one Skill.
+The learning material generated from one Skill, owned by the one user who generated it. Two users with the same Skill each have their own Course.
 _Avoid_: Cast, lesson plan, guide
 
 **Module**:
@@ -40,8 +40,16 @@ _Avoid_: Guideline, tip, best practice
 The text of a Lesson rewritten to be heard rather than read.
 _Avoid_: Transcript, narration, audio text
 
+**Listing**:
+A numbered code block in a Lesson (Listing 1, Listing 2, in block order) that a Listening script can point to without reading it out.
+_Avoid_: Figure, snippet, exhibit
+
 ### People and places
 
 **Library**:
 The set of Courses in one user's account, as shown in the mobile app.
 _Avoid_: Collection, shelf, feed
+
+**Listening allowance**:
+How many characters of Listening script one user may play as audio each month. Each Lesson's audio counts once, the first time the user plays it.
+_Avoid_: Audio cap, quota, credits
