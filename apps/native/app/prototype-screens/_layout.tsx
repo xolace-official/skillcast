@@ -11,6 +11,7 @@ import { View } from "react-native";
 
 import { PlayerProvider } from "@/PROTOTYPE-mobile-screens/player";
 import { MiniPlayerB } from "@/PROTOTYPE-mobile-screens/variant-b";
+import { MiniPlayerD } from "@/PROTOTYPE-mobile-screens/variant-d";
 import { ModeProvider } from "@/PROTOTYPE-mobile-screens/variant-c";
 import {
 	PrototypeSwitcher,
@@ -23,6 +24,7 @@ function Overlays() {
 	return (
 		<>
 			{variant === "B" && <MiniPlayerB />}
+			{variant === "D" && <MiniPlayerD />}
 			<PrototypeSwitcher />
 		</>
 	);

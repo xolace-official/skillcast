@@ -10,6 +10,7 @@ export const VARIANTS = [
   { key: "A", name: "Reader-first" },
   { key: "B", name: "Podcast-style" },
   { key: "C", name: "Read / Listen toggle" },
+  { key: "D", name: "Combined" },
 ] as const;
 export type VariantKey = (typeof VARIANTS)[number]["key"];
 

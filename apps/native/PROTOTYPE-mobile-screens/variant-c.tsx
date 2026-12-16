@@ -5,7 +5,7 @@
 // linking to the Lesson that teaches it). Sources shown inline under every block.
 import { Stack, router } from "expo-router";
 import { Tabs } from "heroui-native";
-import { createContext, type PropsWithChildren, use, useState } from "react";
+import { createContext, type PropsWithChildren, use, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 
 import { LessonBlocks } from "./blocks";
@@ -36,7 +36,7 @@ export function ModeProvider({ children }: PropsWithChildren) {
   const [mode, setMode] = useState<Mode>("read");
   return <ModeCtx value={{ mode, setMode }}>{children}</ModeCtx>;
 }
-const useMode = () => use(ModeCtx)!;
+export const useMode = () => use(ModeCtx)!;
 
 export function LibraryC() {
   const { width } = useWindowDimensions();
@@ -152,7 +152,7 @@ export function CourseC() {
   );
 }
 
-function ListenMode({ lesson }: { lesson: Lesson }) {
+function ListenMode({ lesson, autoAdvance }: { lesson: Lesson; autoAdvance?: boolean }) {
   const p = usePlayer();
   const { setMode } = useMode();
   const mine = p.lessonId === lesson.id;
@@ -167,7 +167,7 @@ function ListenMode({ lesson }: { lesson: Lesson }) {
         </>
       ) : (
         <Pressable
-          onPress={() => p.play(lesson.id)}
+          onPress={() => p.play(lesson.id, { autoAdvance })}
           className="bg-accent rounded-2xl"
           style={{ flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center", padding: 16 }}
         >
@@ -205,7 +205,8 @@ function ListenMode({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function LessonC({ lessonId }: { lessonId: string }) {
+// `combined` = variant D: auto-advance, and the screen follows the audio to the next Lesson.
+export function LessonC({ lessonId, combined }: { lessonId: string; combined?: boolean }) {
   const { lesson, module } = lessonById(lessonId);
   const { mode, setMode } = useMode();
   const p = usePlayer();
@@ -214,11 +215,19 @@ export function LessonC({ lessonId }: { lessonId: string }) {
   const go = (id: string) => {
     const wasPlaying = p.lessonId === lessonId && mode === "listen";
     router.replace(`/prototype-screens/lesson/${id}`);
-    if (wasPlaying) p.play(id);
+    if (wasPlaying) p.play(id, { autoAdvance: combined });
   };
+  const followed = useRef(p.lessonId);
+  useEffect(() => {
+    const was = followed.current;
+    followed.current = p.lessonId;
+    if (combined && mode === "listen" && was === lessonId && p.lessonId && p.lessonId !== lessonId) {
+      router.replace(`/prototype-screens/lesson/${p.lessonId}`);
+    }
+  }, [p.lessonId, combined, mode, lessonId]);
   return (
     <View className="flex-1 bg-background">
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 200 }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: combined ? 280 : 200 }}>
         <Stack.Screen options={{ title: `${lessonNumber(lessonId)} / ${lessonCount}`, headerLargeTitleEnabled: false, headerRight: undefined }} />
         <Tabs value={mode} onValueChange={(v) => setMode(v as Mode)} variant="primary">
           <Tabs.List>
@@ -239,7 +248,7 @@ export function LessonC({ lessonId }: { lessonId: string }) {
             {lesson.title}
           </Text>
         </View>
-        {mode === "read" ? <LessonBlocks lesson={lesson} sourceMode="inline" /> : <ListenMode lesson={lesson} />}
+        {mode === "read" ? <LessonBlocks lesson={lesson} sourceMode="inline" /> : <ListenMode lesson={lesson} autoAdvance={combined} />}
       </ScrollView>
       <View
         className="bg-background border-t border-border"

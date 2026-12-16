@@ -6,5 +6,5 @@ import { useVariant } from "@/PROTOTYPE-mobile-screens/variant";
 
 export default function Library() {
   const { variant } = useVariant();
-  return variant === "A" ? <LibraryA /> : variant === "B" ? <LibraryB /> : <LibraryC />;
+  return variant === "A" ? <LibraryA /> : variant === "B" ? <LibraryB /> : <LibraryC />; // D reuses C
 }

@@ -12,6 +12,13 @@ Throwaway. It lives on the `prototype/mobile-screens` branch and is never merged
 | **B: Podcast-style** | A Course is a show and each Lesson is an episode. | Covers with a Play button | A flat episode list. Tapping a row plays it, and a book icon opens the reader. | Reader with a "Now playing" chip | A global mini-player and a full-screen sheet, with "Read along" and "Up next". Auto-advances through the Course. |
 | **C: Read / Listen toggle** | One Lesson screen with two modes. | A two-column grid | "Lessons \| Rules" tabs. Each Rule links to the Lesson that teaches it. | Read / Listen tabs. The mode sticks across Lessons. Sources show under every block. | Listen mode shows the controls, the Listening script as captions and Listing chips. |
 
+**D: Combined** came out of reviewing A, B and C:
+
+- **Library:** C's grid.
+- **Course overview:** B's episode list without the big cover. Tapping a row opens the Lesson, and the round ▶ plays it without leaving the list. There are also "Lessons | Rules" tabs.
+- **Lesson:** C's Read / Listen tabs, with the sticky Previous / Next bar.
+- **Player:** audio auto-plays the next Lesson, and in Listen mode the screen follows it. The mini-player shows everywhere except Listen mode. Tapping it opens the playing Lesson in Listen mode, which serves as the full player, so there's no separate player sheet.
+
 ## Data
 
 - `data/tdd.upload.json` is the real `CourseUpload` from the Course schema prototype: the tdd Course, with 3 Modules, 6 Lessons and 13 Rules. The other two Library entries are stubs, and both open the tdd Course.
@@ -26,7 +33,7 @@ cd apps/native
 npx expo run:ios            # first time only: a dev build that includes expo-audio
 # .env still holds the example Convex URL, which varlock rejects. The prototype never calls Convex:
 EXPO_PUBLIC_CONVEX_URL=https://prototype-placeholder-123.convex.cloud npx expo start --dev-client
-xcrun simctl openurl booted "skillcast://prototype-screens?variant=A"   # or B / C
+xcrun simctl openurl booted "skillcast://prototype-screens?variant=A"   # or B / C / D
 ```
 
 ## Departures from the decided stack

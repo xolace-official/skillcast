@@ -56,12 +56,14 @@ export function PlayerProvider({ children }: PropsWithChildren) {
   const play: Player["play"] = (id, opts) => {
     setAutoAdvance(!!opts?.autoAdvance);
     if (id === lessonId && !preparing) {
+      finishedFor.current = null;
       if (!status.playing) player.play();
       return;
     }
     if (timer.current) clearTimeout(timer.current);
     player.pause();
     player.seekTo(0);
+    finishedFor.current = null;
     setLessonId(id);
     if (prepared.current.has(id)) {
       setPreparing(false);
@@ -76,13 +78,22 @@ export function PlayerProvider({ children }: PropsWithChildren) {
     }
   };
 
+  // Finished = didJustFinish, or the clock reaching the end (a seek onto the end doesn't always
+  // fire didJustFinish on iOS). Handled once per Lesson play.
+  const finishedFor = useRef<string | null>(null);
+  const atEnd = status.duration > 0 && status.currentTime >= status.duration - 0.3;
   useEffect(() => {
-    if (status.didJustFinish && lessonId && autoAdvance) {
-      const next = nextLesson(lessonId);
-      if (next) play(next.lesson.id, { autoAdvance: true });
+    if (!lessonId || preparing || finishedFor.current === lessonId) return;
+    if (!(status.didJustFinish || atEnd)) return;
+    finishedFor.current = lessonId;
+    const next = autoAdvance ? nextLesson(lessonId) : undefined;
+    if (next) play(next.lesson.id, { autoAdvance: true });
+    else {
+      player.pause();
+      player.seekTo(0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status.didJustFinish]);
+  }, [status.didJustFinish, atEnd]);
 
   const value: Player = {
     lessonId,
@@ -94,7 +105,7 @@ export function PlayerProvider({ children }: PropsWithChildren) {
     autoAdvance,
     play,
     toggle: () => (status.playing ? player.pause() : player.play()),
-    seekBy: (s) => player.seekTo(Math.max(0, Math.min(status.duration, status.currentTime + s))),
+    seekBy: (s) => player.seekTo(Math.max(0, Math.min(status.duration - 0.2, status.currentTime + s))),
     seekTo: (s) => player.seekTo(s),
     cycleRate: () => {
       const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length];

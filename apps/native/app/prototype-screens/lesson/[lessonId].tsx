@@ -9,5 +9,5 @@ import { useVariant } from "@/PROTOTYPE-mobile-screens/variant";
 export default function LessonScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { variant } = useVariant();
-  return variant === "A" ? <LessonA lessonId={lessonId} /> : variant === "B" ? <LessonB lessonId={lessonId} /> : <LessonC lessonId={lessonId} />;
+  return variant === "A" ? <LessonA lessonId={lessonId} /> : variant === "B" ? <LessonB lessonId={lessonId} /> : <LessonC lessonId={lessonId} combined={variant === "D"} />;
 }
