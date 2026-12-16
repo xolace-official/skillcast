@@ -1,0 +1,4 @@
+# The repo is public: these hold full text of third-party Skills from the local machine and Courses
+# derived from them. Keep them local; out/summary.json and out/log*.txt carry the numbers.
+out/runs/
+report.html

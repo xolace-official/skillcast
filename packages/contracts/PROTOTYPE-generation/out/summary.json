@@ -1,0 +1,368 @@
+[
+  {
+    "run": "app-store-preflight-skills.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 33.9,
+    "files": 12,
+    "min": 3.6,
+    "outTok": 28813,
+    "usd": 0.71,
+    "type": "workflow",
+    "mlr": [
+      5,
+      16,
+      19
+    ],
+    "listen": {
+      "min": 1444,
+      "median": 1745,
+      "max": 2365
+    }
+  },
+  {
+    "run": "app-store-preflight-skills.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 33.9,
+    "files": 12,
+    "min": 3.2,
+    "outTok": 25270,
+    "usd": 0.51,
+    "type": "workflow",
+    "mlr": [
+      4,
+      14,
+      17
+    ],
+    "listen": {
+      "min": 1292,
+      "median": 1934,
+      "max": 2603
+    }
+  },
+  {
+    "run": "argent-device-interact.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 1,
+    "srcK": 23.3,
+    "files": 4,
+    "min": 5.4,
+    "outTok": 44971,
+    "usd": 1,
+    "type": "best-practices",
+    "mlr": [
+      4,
+      13,
+      21
+    ],
+    "listen": {
+      "min": 1075,
+      "median": 1680,
+      "max": 2932
+    }
+  },
+  {
+    "run": "argent-device-interact.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 1,
+    "srcK": 23.3,
+    "files": 4,
+    "min": 5.7,
+    "outTok": 49757,
+    "usd": 1.21,
+    "type": "best-practices",
+    "mlr": [
+      4,
+      14,
+      22
+    ],
+    "listen": {
+      "min": 1099,
+      "median": 1729,
+      "max": 2785
+    }
+  },
+  {
+    "run": "copywriting.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 21.1,
+    "files": 3,
+    "min": 2.5,
+    "outTok": 19368,
+    "usd": 0.48,
+    "type": "best-practices",
+    "mlr": [
+      3,
+      12,
+      17
+    ],
+    "listen": {
+      "min": 1035,
+      "median": 1797,
+      "max": 2299
+    }
+  },
+  {
+    "run": "copywriting.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 21.1,
+    "files": 3,
+    "min": 2.8,
+    "outTok": 21218,
+    "usd": 0.43,
+    "type": "best-practices",
+    "mlr": [
+      5,
+      15,
+      19
+    ],
+    "listen": {
+      "min": 898,
+      "median": 1354,
+      "max": 1750
+    }
+  },
+  {
+    "run": "copywriting.default.cap8k.1",
+    "ok": false,
+    "repairs": 0,
+    "hiddenRetries": 2,
+    "srcK": 21.1,
+    "files": 3,
+    "min": 4.1,
+    "outTok": 32000,
+    "usd": 0.93,
+    "type": null,
+    "mlr": null,
+    "listen": null
+  },
+  {
+    "run": "copywriting.default.fix-fresh.1",
+    "ok": true,
+    "repairs": 1,
+    "hiddenRetries": 0,
+    "srcK": 21.1,
+    "files": 3,
+    "min": 5.6,
+    "outTok": 46452,
+    "usd": 1.18,
+    "type": "best-practices",
+    "mlr": [
+      4,
+      13,
+      21
+    ],
+    "listen": {
+      "min": 1798,
+      "median": 1933,
+      "max": 2078
+    }
+  },
+  {
+    "run": "copywriting.default.fix-resume.1",
+    "ok": true,
+    "repairs": 1,
+    "hiddenRetries": 0,
+    "srcK": 21.1,
+    "files": 3,
+    "min": 5.6,
+    "outTok": 45464,
+    "usd": 1.54,
+    "type": "best-practices",
+    "mlr": [
+      6,
+      15,
+      20
+    ],
+    "listen": {
+      "min": 1809,
+      "median": 1915,
+      "max": 2215
+    }
+  },
+  {
+    "run": "office-hours.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 129,
+    "files": 2,
+    "min": 5.6,
+    "outTok": 42699,
+    "usd": 1.35,
+    "type": "workflow",
+    "mlr": [
+      7,
+      19,
+      34
+    ],
+    "listen": {
+      "min": 1773,
+      "median": 2251,
+      "max": 2463
+    }
+  },
+  {
+    "run": "shadcn.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 59.3,
+    "files": 8,
+    "min": 5,
+    "outTok": 41136,
+    "usd": 1.06,
+    "type": "best-practices",
+    "mlr": [
+      7,
+      17,
+      52
+    ],
+    "listen": {
+      "min": 1578,
+      "median": 1831,
+      "max": 2184
+    }
+  },
+  {
+    "run": "shadcn.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 59.3,
+    "files": 8,
+    "min": 5.4,
+    "outTok": 44366,
+    "usd": 0.9,
+    "type": "best-practices",
+    "mlr": [
+      6,
+      18,
+      46
+    ],
+    "listen": {
+      "min": 1192,
+      "median": 1984,
+      "max": 2435
+    }
+  },
+  {
+    "run": "shadcn.sonnet.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 1,
+    "srcK": 59.3,
+    "files": 8,
+    "min": 1.2,
+    "outTok": 11520,
+    "usd": 0.26,
+    "type": "best-practices",
+    "mlr": [
+      3,
+      8,
+      19
+    ],
+    "listen": {
+      "min": 665,
+      "median": 1168,
+      "max": 1640
+    }
+  },
+  {
+    "run": "tdd.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 1,
+    "srcK": 7.3,
+    "files": 3,
+    "min": 2,
+    "outTok": 16462,
+    "usd": 0.4,
+    "type": "best-practices",
+    "mlr": [
+      2,
+      4,
+      13
+    ],
+    "listen": {
+      "min": 1499,
+      "median": 2161,
+      "max": 2168
+    }
+  },
+  {
+    "run": "tdd.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 7.3,
+    "files": 3,
+    "min": 1.2,
+    "outTok": 9174,
+    "usd": 0.19,
+    "type": "best-practices",
+    "mlr": [
+      2,
+      6,
+      11
+    ],
+    "listen": {
+      "min": 1345,
+      "median": 1675,
+      "max": 1797
+    }
+  },
+  {
+    "run": "web-design-guidelines.default.1",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 0,
+    "srcK": 1.2,
+    "files": 1,
+    "min": 0.4,
+    "outTok": 2713,
+    "usd": 0.07,
+    "type": "workflow",
+    "mlr": [
+      1,
+      2,
+      4
+    ],
+    "listen": {
+      "min": 1045,
+      "median": 1353,
+      "max": 1353
+    }
+  },
+  {
+    "run": "web-design-guidelines.default.2",
+    "ok": true,
+    "repairs": 0,
+    "hiddenRetries": 1,
+    "srcK": 1.2,
+    "files": 1,
+    "min": 0.7,
+    "outTok": 5258,
+    "usd": 0.14,
+    "type": "workflow",
+    "mlr": [
+      1,
+      2,
+      4
+    ],
+    "listen": {
+      "min": 1252,
+      "median": 1261,
+      "max": 1261
+    }
+  }
+]

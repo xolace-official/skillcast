@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Generation spike (#11)</title>
+<style>
+  :root { --bg:#fafaf7; --ink:#1d1d1b; --muted:#6b6b66; --line:#e4e3dc; --accent:#2f5d50; --bad:#a23b2a; --good:#2f6b3a; --hl:#fff3c4; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; color:var(--ink); background:var(--bg) }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); display:flex; gap:18px; align-items:baseline; flex-wrap:wrap }
+  header h1 { font-size:16px; margin:0 } header .tag { font-size:12px; color:var(--bad); font-weight:600; letter-spacing:.04em }
+  nav button { border:0; background:none; font:inherit; padding:4px 8px; border-radius:6px; cursor:pointer; color:var(--muted) }
+  nav button.on { background:var(--ink); color:#fff }
+  main { padding:18px 22px }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; background:#fff }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em }
+  td.num { font-variant-numeric:tabular-nums; text-align:right }
+  tr.pick { cursor:pointer } tr.pick:hover { background:#f3f2ec }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600 }
+  .pill.ok { background:#e2efe3; color:var(--good) } .pill.no { background:#f6e1dc; color:var(--bad) }
+  .muted { color:var(--muted) } .small { font-size:12.5px }
+  ul.err { margin:6px 0 0; padding-left:18px; font:12px/1.5 ui-monospace, Menlo, monospace; color:var(--bad) }
+  .course { display:grid; grid-template-columns:250px minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start }
+  aside { position:sticky; top:12px; max-height:calc(100vh - 90px); overflow:auto }
+  aside .mod { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:14px 0 4px }
+  aside button { display:block; width:100%; text-align:left; border:0; background:none; font:inherit; font-size:14px; padding:5px 8px; border-radius:6px; cursor:pointer }
+  aside button.on { background:#e9e8e0 }
+  aside small { display:block; color:var(--muted); font-size:11.5px }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px }
+  section h2 { margin:0 0 2px; font-size:19px } .sub { color:var(--muted); margin:0 0 14px }
+  .block { margin:12px 0 }
+  .block pre { background:#1f2320; color:#e8e6df; padding:12px; border-radius:8px; overflow:auto; font:12.5px/1.5 ui-monospace, Menlo, monospace; margin:4px 0 }
+  .vbad { border-left:3px solid var(--bad); padding-left:8px } .vgood { border-left:3px solid var(--good); padding-left:8px }
+  .rule { background:#eef3f0; border-left:3px solid var(--accent); padding:8px 12px; border-radius:6px }
+  .chips { margin-top:3px } .chip { font:11.5px ui-monospace, Menlo, monospace; background:#f1f0ea; border:1px solid var(--line); border-radius:5px; padding:0 5px; margin-right:4px; cursor:pointer; color:var(--accent) }
+  .listen p { margin:0 0 10px }
+  .src { font:12px/1.5 ui-monospace, Menlo, monospace; white-space:pre-wrap; max-height:calc(100vh - 90px); overflow:auto; position:sticky; top:12px }
+  .src .ln { color:#b0afa8; user-select:none; display:inline-block; width:3.2em }
+  .src .hl { background:var(--hl) }
+  .tabs { margin-bottom:10px } .tabs button { border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; padding:3px 10px; border-radius:6px; cursor:pointer } .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink) }
+  select { font:inherit; padding:3px 6px }
+</style>
+</head>
+<body>
+<header><span class="tag">PROTOTYPE · THROWAWAY</span><h1>Generation spike: the user's own <code>claude -p --json-schema</code> → Course</h1><nav id="nav"></nav></header>
+<main id="main"></main>
+<script>
+const DATA = /*__DATA__*/null;
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").split(/\n\n+/).map((p) => /^\s*[-*] /.test(p) ? "<ul>" + p.split(/\n/).map((li) => `<li>${li.replace(/^\s*[-*] /, "")}</li>`).join("") + "</ul>" : `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+const okRuns = DATA.runs.filter((r) => r.ok);
+const state = { view: "runs", run: okRuns[0]?.tag, lesson: null, mode: "read", ref: null };
+
+function nav() {
+  document.getElementById("nav").innerHTML = ["runs", "course"].map((v) => `<button class="${state.view === v ? "on" : ""}" data-view="${v}">${v === "runs" ? "Runs" : "Courses"}</button>`).join("");
+}
+function runsView() {
+  const rows = DATA.runs.map((r) => {
+    const c = r.course;
+    const att = r.attempts.map((a) => `${a.kind} ${Math.round(a.wallMs / 1000)}s · ${a.subtype ?? "exit " + a.exitCode} · out ${a.usage?.output ?? "?"} · ${a.validation.stage}${a.validation.problems.length ? " ✗" + a.validation.problems.length : ""}`).join("<br>");
+    const probs = r.attempts.flatMap((a, i) => a.validation.problems.map((p) => `#${i + 1} ${p}`));
+    const errs = r.attempts.filter((a) => a.isError || !a.hasStructuredOutput).map((a) => a.resultText || a.stderr || a.rawTail || JSON.stringify(a.errors));
+    return `<tr class="${r.ok ? "pick" : ""}" data-run="${r.tag}">
+      <td><b>${esc(r.tag)}</b><div class="muted small">${esc(r.model)} · ${esc(r.claudeVersion)}</div></td>
+      <td><span class="pill ${r.ok ? "ok" : "no"}">${r.ok ? "valid" : "failed"}</span></td>
+      <td class="num">${r.source.files}</td><td class="num">${(r.source.chars / 1000).toFixed(1)}K</td>
+      <td class="num">${(r.totals.wallMs / 60000).toFixed(1)}</td><td class="num">${r.totals.outputTokens.toLocaleString()}</td><td class="num">$${r.totals.costUsd.toFixed(2)}</td>
+      <td>${c ? esc(c.skillType) : "–"}</td><td class="num">${c ? `${c.modules}/${c.lessons}/${c.rules}` : "–"}</td>
+      <td class="num">${c ? `${c.listeningChars.min}–${c.listeningChars.max}` : "–"}</td>
+      <td class="small">${att}${probs.length ? `<ul class="err">${probs.slice(0, 8).map((p) => `<li>${esc(p)}</li>`).join("")}${probs.length > 8 ? `<li>… ${probs.length - 8} more</li>` : ""}</ul>` : ""}${errs.length ? `<ul class="err">${errs.map((e) => `<li>${esc(String(e).slice(0, 300))}</li>`).join("")}</ul>` : ""}${c?.warnings?.length ? `<div class="muted small">${c.warnings.map(esc).join("<br>")}</div>` : ""}${r.source.skipped?.length ? `<div class="muted small">skipped: ${esc(r.source.skipped.join(", "))}</div>` : ""}</td></tr>`;
+  }).join("");
+  return `<table><thead><tr><th>Run</th><th></th><th>Files</th><th>Source</th><th>Min</th><th>Out tok</th><th>Cost*</th><th>Type</th><th>M/L/R</th><th>Listen chars</th><th>Attempts · problems</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="muted small">* <code>total_cost_usd</code> as claude reports it: notional API-price cost. On a subscription sign-in nothing is billed; it counts against the plan's usage limits. Click a valid run to browse its Course.</p>`;
+}
+function courseView() {
+  const r = DATA.runs.find((x) => x.tag === state.run);
+  if (!r) return "<p>No valid Course yet.</p>";
+  const c = r.generated; const src = DATA.sources[r.skill] || {};
+  const lessons = c.modules.flatMap((m) => m.lessons);
+  if (!lessons.some((l) => l.id === state.lesson)) state.lesson = lessons[0].id;
+  const l = lessons.find((x) => x.id === state.lesson);
+  const rules = new Map(c.rules.map((x) => [x.id, x]));
+  const chips = (srcs) => `<div class="chips">${srcs.map((s) => `<span class="chip" data-ref='${esc(JSON.stringify(s))}'>${esc(s.file)}:${s.fromLine}–${s.toLine}</span>`).join("")}</div>`;
+  let listing = 0;
+  const block = (b) => {
+    if (b.kind === "prose") return `<div class="block">${md(b.markdown)}${chips(b.sources)}</div>`;
+    if (b.kind === "code") { listing++; return `<div class="block ${b.verdict === "bad" ? "vbad" : b.verdict === "good" ? "vgood" : ""}"><div class="small muted">Listing ${listing} · ${esc(b.language)} · ${esc(b.verdict)}${b.caption ? " · " + esc(b.caption) : ""}</div><pre>${esc(b.code)}</pre>${chips(b.sources)}</div>`; }
+    const rule = rules.get(b.ruleId);
+    return `<div class="block rule"><b>Rule:</b> ${esc(rule?.statement)}<div class="small muted">${esc(rule?.rationale)}</div>${chips(rule?.sources || [])}</div>`;
+  };
+  const ref = state.ref; const text = ref && src[ref.file];
+  const pane = text ? `<div class="small muted">${esc(ref.file)} · lines ${ref.fromLine}–${ref.toLine}</div>` + text.replace(/\n$/, "").split("\n").map((ln, i) => `<span class="${i + 1 >= ref.fromLine && i + 1 <= ref.toLine ? "hl" : ""}" ${i + 1 === ref.fromLine ? 'id="hl"' : ""}><span class="ln">${i + 1}</span>${esc(ln)}</span>`).join("\n") : `<span class="muted">Click a source chip to see the cited lines.</span>`;
+  const body = state.mode === "read"
+    ? `<h2>${esc(l.title)}</h2><p class="sub">${esc(l.summary)}</p>${l.blocks.map(block).join("")}`
+    : `<h2>${esc(l.title)}</h2><p class="sub">${l.listeningScript.sections.length} section(s) · ${l.listeningScript.sections.join("").length.toLocaleString()} characters</p><div class="listen">${l.listeningScript.sections.map((s) => s.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")).join("<hr>")}</div>`;
+  return `<div class="tabs"><select id="pick">${okRuns.map((x) => `<option ${x.tag === r.tag ? "selected" : ""}>${esc(x.tag)}</option>`).join("")}</select>
+    &nbsp;<button data-mode="read" class="${state.mode === "read" ? "on" : ""}">Read</button><button data-mode="listen" class="${state.mode === "listen" ? "on" : ""}">Listen</button><button data-mode="rules" class="${state.mode === "rules" ? "on" : ""}">Rules (${c.rules.length})</button>
+    <span class="muted small">&nbsp; ${esc(c.title)} · ${esc(c.skillType)}</span></div>
+    <div class="course"><aside>${c.modules.map((m) => `<div class="mod">${esc(m.title)}</div>` + m.lessons.map((x) => `<button data-lesson="${x.id}" class="${x.id === l.id ? "on" : ""}">${esc(x.title)}<small>${x.listeningScript.sections.join("").length.toLocaleString()} listen chars</small></button>`).join("")).join("")}</aside>
+    <section>${state.mode === "rules" ? `<h2>Rules</h2><p class="sub">${esc(c.summary)}</p>` + c.rules.map((x) => `<div class="block rule"><div class="small muted">${esc(x.id)}</div><b>${esc(x.statement)}</b><div class="small muted">${esc(x.rationale)}</div>${chips(x.sources)}</div>`).join("") : body}</section>
+    <section class="src">${pane}</section></div>`;
+}
+function render() {
+  nav();
+  document.getElementById("main").innerHTML = state.view === "runs" ? runsView() : courseView();
+  document.getElementById("hl")?.scrollIntoView({ block: "center" });
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-view],[data-run],[data-lesson],[data-mode],[data-ref]");
+  if (!t) return;
+  if (t.dataset.view) state.view = t.dataset.view;
+  if (t.dataset.run && t.classList.contains("pick")) { state.run = t.dataset.run; state.view = "course"; state.lesson = null; state.ref = null; }
+  if (t.dataset.lesson) { state.lesson = t.dataset.lesson; state.ref = null; if (state.mode === "rules") state.mode = "read"; }
+  if (t.dataset.mode) state.mode = t.dataset.mode;
+  if (t.dataset.ref) state.ref = JSON.parse(t.dataset.ref);
+  render();
+});
+document.addEventListener("change", (e) => { if (e.target.id === "pick") { state.run = e.target.value; state.lesson = null; state.ref = null; render(); } });
+render();
+</script>
+</body>
+</html>
