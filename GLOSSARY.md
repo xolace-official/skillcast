@@ -11,7 +11,7 @@ An agent skill: a SKILL.md file plus the files it links to, installed for a codi
 _Avoid_: Plugin, prompt, rule file
 
 **Source file**:
-One file inside a Skill, either SKILL.md itself or a file it links to.
+One file that a Skill is made of: SKILL.md itself, or a file it links to.
 _Avoid_: Reference, doc, attachment
 
 **Skill type**:
