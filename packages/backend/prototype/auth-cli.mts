@@ -1,7 +1,7 @@
 // PROTOTYPE (auth spike, prototype/auth): the CLI half of the device login
 // from ADR 0003. Throwaway; never merged.
 //
-//   pnpm tsx scripts/prototype-auth-cli.ts <command>
+//   pnpm --filter @skillcast/backend auth-cli <command>
 //
 //   login    start → open /device → poll → store tokens → whoami
 //   whoami   call an authenticated query, refreshing first if the token is stale
@@ -15,12 +15,12 @@ import { chmodSync, existsSync, readFileSync, rmSync, writeFileSync } from "node
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { ConvexHttpClient } from "convex/browser";
-import { api } from "../packages/backend/convex/_generated/api";
+import { api } from "../convex/_generated/api";
 
 type Tokens = { accessToken: string; refreshToken: string; refreshTokenExpiresAt: number; userId: string };
 
 const TOKEN_FILE = join(homedir(), ".skillcast-PROTOTYPE-wipe-me.json");
-const envLocal = readFileSync(new URL("../packages/backend/.env.local", import.meta.url), "utf8");
+const envLocal = readFileSync(new URL("../.env.local", import.meta.url), "utf8");
 const CONVEX_URL = envLocal.match(/^CONVEX_URL=(.+)$/m)?.[1]?.trim();
 if (!CONVEX_URL) throw new Error("CONVEX_URL missing from packages/backend/.env.local");
 
@@ -157,7 +157,7 @@ const commands: Record<string, () => Promise<void>> = {
 
 const cmd = process.argv[2] ?? "";
 if (!(cmd in commands)) {
-  console.log(`usage: pnpm tsx scripts/prototype-auth-cli.ts <${Object.keys(commands).join("|")}>`);
+  console.log(`usage: pnpm --filter @skillcast/backend auth-cli <${Object.keys(commands).join("|")}>`);
   process.exit(1);
 }
 await commands[cmd]();

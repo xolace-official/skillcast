@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "convex dev",
     "dev:setup": "convex dev --configure --until-success",
-    "test": "vitest run"
+    "test": "vitest run",
+    "auth-cli": "tsx prototype/auth-cli.mts"
   },
   "dependencies": {
     "@convex-dev/auth": "2.1.0",
