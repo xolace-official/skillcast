@@ -1,5 +1,8 @@
 import "@/global.css";
-import { ConvexProvider, ConvexReactClient } from "convex/react";
+import { ConvexAuthProvider } from "@convex-dev/auth/react";
+import { api } from "@skillcast/backend/convex/_generated/api";
+import { ConvexReactClient } from "convex/react";
+import * as SecureStore from "expo-secure-store";
 import { Stack } from "expo-router";
 import { HeroUINativeProvider } from "heroui-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -17,6 +20,13 @@ const convex = new ConvexReactClient(ENV.EXPO_PUBLIC_CONVEX_URL, {
   unsavedChangesWarning: false,
 });
 
+// PROTOTYPE (auth spike): tokens persist in the iOS keychain via SecureStore.
+const secureStorage = {
+  getItem: SecureStore.getItemAsync,
+  setItem: SecureStore.setItemAsync,
+  removeItem: SecureStore.deleteItemAsync,
+};
+
 function StackLayout() {
   return (
     <Stack screenOptions={{}}>
@@ -28,7 +38,15 @@ function StackLayout() {
 
 export default function Layout() {
   return (
-    <ConvexProvider client={convex}>
+    <ConvexAuthProvider
+      client={convex}
+      storage={secureStorage}
+      api={{
+        refreshSession: api.auth.refreshSession,
+        signOut: api.auth.signOut,
+        isAuthenticated: api.auth.isAuthenticated,
+      }}
+    >
       <GestureHandlerRootView style={{ flex: 1 }}>
         <KeyboardProvider>
           <AppThemeProvider>
@@ -38,6 +56,6 @@ export default function Layout() {
           </AppThemeProvider>
         </KeyboardProvider>
       </GestureHandlerRootView>
-    </ConvexProvider>
+    </ConvexAuthProvider>
   );
 }

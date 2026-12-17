@@ -10,6 +10,7 @@
     "env:generate": "varlock codegen"
   },
   "dependencies": {
+    "@convex-dev/auth": "2.1.0",
     "@skillcast/backend": "workspace:*",
     "@skillcast/ui": "workspace:*",
     "@swc/helpers": "^0.5.24",

@@ -4,6 +4,7 @@ import { useQuery } from "convex/react";
 import { Button, Chip, Separator, Spinner, Surface, useThemeColor } from "heroui-native";
 import { Text, View } from "react-native";
 
+import { AuthSpike } from "@/components/auth-spike.PROTOTYPE";
 import { Container } from "@/components/container";
 
 export default function Home() {
@@ -57,6 +58,7 @@ export default function Home() {
             )}
           </View>
         </Surface>
+      <AuthSpike />
       </Surface>
     </Container>
   );
