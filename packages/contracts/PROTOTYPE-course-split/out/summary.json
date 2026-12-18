@@ -1,0 +1,54 @@
+[
+  {
+    "run": "tdd.default.1",
+    "ok": true,
+    "repairs": 0,
+    "srcK": "7.3",
+    "files": 3,
+    "min": "1.5",
+    "outTok": 10659,
+    "usd": "0.28",
+    "type": "best-practices",
+    "M/L/R": "3/7/10",
+    "listen": "1024-1967"
+  },
+  {
+    "run": "marketing-psychology.default.1",
+    "ok": true,
+    "repairs": 0,
+    "srcK": "21.7",
+    "files": 1,
+    "min": "3.4",
+    "outTok": 26098,
+    "usd": "0.63",
+    "type": "reference",
+    "M/L/R": "8/16/19",
+    "listen": "1236-2002"
+  },
+  {
+    "run": "argent-device-interact.default.1",
+    "ok": true,
+    "repairs": 0,
+    "srcK": "23.3",
+    "files": 4,
+    "min": "5.4",
+    "outTok": 42381,
+    "usd": "0.99",
+    "type": "best-practices",
+    "M/L/R": "4/12/18",
+    "listen": "1135-2902"
+  },
+  {
+    "run": "app-store-preflight-skills.default.1",
+    "ok": true,
+    "repairs": 0,
+    "srcK": "70.8",
+    "files": 24,
+    "min": "5.5",
+    "outTok": 41871,
+    "usd": "1.15",
+    "type": "workflow",
+    "M/L/R": "6/19/20",
+    "listen": "1083-2930"
+  }
+]
