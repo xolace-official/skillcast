@@ -32,6 +32,10 @@ _Avoid_: Chapter, section, unit
 The smallest part of a Course that someone reads or listens to on its own.
 _Avoid_: Page, episode, article
 
+**Orientation**:
+The first Lesson of a Course, which says what the Skill does for a person's agent and when the agent uses it.
+_Avoid_: Intro, overview, preface
+
 **Rule**:
 A single principle drawn from a Skill, traceable to the Source file it came from.
 _Avoid_: Guideline, tip, best practice
