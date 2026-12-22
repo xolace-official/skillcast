@@ -44,3 +44,45 @@ xcrun simctl openurl booted "skillcast://prototype-screens?variant=A"   # or B /
 
 - Passing HeroUI's `useThemeColor("background")` to a native Stack's `headerStyle` / `headerLargeStyle` hid the large title completely, while `contentStyle` accepted it. Wrap navigation in `ThemeProvider` (DarkTheme / DefaultTheme, chosen by the Uniwind theme) and leave the header background to the system.
 - Navigating away from a Lesson doesn't stop the shared player in any variant. B makes that visible with its mini-player. A and C leave it reachable only from the lock screen.
+
+---
+
+# Visual design direction (#22)
+
+**Question** ([wayfinder ticket #22](https://github.com/xolace-official/skillcast/issues/22)): what does the accepted variant D flow look like? That covers type and fonts (code in Listings included), colour (Skill type accents, Listing verdicts, light and dark), the Library tile and Course cover, spacing and density, the player controls and mini-player, and how much is HeroUI Native's default theme.
+
+**Plan:** three *looks* on variant D. The flow and behaviour are unchanged, and each look redraws the screens through one slot contract, `looks/kit.tsx`. On variant D the pink bar's arrows cycle the looks, and ☀︎ / ☾ toggles light and dark. Every look has both schemes.
+
+![contact sheet](shots/contact-sheet.jpg)
+
+| | **1 · Native** (`looks/native.tsx`) | **2 · Editorial** (`looks/editorial.tsx`) | **3 · Studio** (`looks/studio.tsx`) |
+| --- | --- | --- | --- |
+| Idea | A first-party iOS app, like Podcasts or Books. Lean on HeroUI and the system. | A literary journal. Courses are books, Lessons are chapters. | A developer tool, like Linear or a terminal. The Skill is code, so show it. |
+| HeroUI | Default light / dark themes, Tabs and Button unchanged | Custom `editorial-*` themes: warm paper `#F5F0E6` / ink `#16130F`, oxblood accent | Custom `studio-*` themes: near-black `#0B0B0C`, lime accent `#C8F560` |
+| Type | SF Pro plus `ui-monospace` | Sentient (serif, headings and transcript) plus Satoshi (UI), from Fontshare | Geist plus Geist Mono, with mono labels and kickers |
+| Library tile | Gradient artwork with a soft radial highlight and an SF Symbol per Skill type | Matted book cover in a per-type ink, titled in serif | Bordered card with a type tag and a seeded waveform |
+| Course header | Centred artwork, title and blue "Play all" | Tracked eyebrow, 38 pt serif title, italic lede, ink "Play all" | Mono path `~/.claude/skills/tdd`, a stats grid, lime "PLAY ALL" |
+| Lesson rows | Numbered tiles plus a ▶ circle | "Part I" headings, serif numerals, hairlines | `// 01 —` headings, "LESSON 01" kicker, progress waveform, square ▶ with live bars |
+| Listing | Card with verdict pill, GitHub palette | Figure with a 3 px verdict rule, Vitesse palette | Editor frame (`listing_01.ts`, verdict tag, copy, gutter), GitHub palette |
+| Listen mode | Artwork, scrubber that grows while dragged, 72 pt play | Large serif clock, hairline seek, teleprompter transcript | 48-bar waveform scrubber, square ±15, glowing lime play |
+| Mini-player | Floating capsule, artwork plus "−remaining" | Inverted ink bar | Bordered 60 pt bar with live bars |
+
+Polish shared by all three (`looks/polish.tsx`): press scale 0.97 on a 120 ms ease-out, a spring-sliding segmented thumb, haptics, a transcript whose active paragraph follows playback (tap to seek), and a small regex highlighter. These were borrowed from the sample apps surveyed for this ticket (clarity, Oyelo, Mora, t3code and others).
+
+## Run
+
+```sh
+xcrun simctl openurl booted "skillcast://prototype-screens?variant=D&look=native&scheme=light"
+#                                                         look = native | editorial | studio
+#                                                         scheme = light | dark
+```
+
+The fonts load at runtime (`useFonts`), so the existing dev build works and no rebuild is needed.
+
+## Findings for the build
+
+- RN 0.88's `backgroundImage` style (CSS `linear-gradient` / `radial-gradient`) gives cover artwork without `expo-linear-gradient`.
+- Uniwind `className` didn't reliably style a Reanimated `Animated.View`. Animate an outer view and put the classes on a plain inner `View`.
+- Custom HeroUI themes are `@variant` blocks in `global.css`, registered with `extraThemes` in `metro.config.js` and switched with `Uniwind.setTheme`. Navigation headers still need hex colours, through `ThemeProvider` (see #14's finding).
+- The variable Satoshi and Sentient TTFs take `fontWeight` directly on iOS. Geist from `@expo-google-fonts` needs one family name per weight.
+- The Listen labels show estimated durations (such as 2:00) while the real audio is 1:06, because every Lesson plays the one file.

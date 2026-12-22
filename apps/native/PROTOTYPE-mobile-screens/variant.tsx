@@ -4,6 +4,8 @@ import { createContext, type PropsWithChildren, use, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { LOOKS } from "./look";
+import { useLookState } from "./looks/kit";
 import { usePlayer } from "./player";
 
 export const VARIANTS = [
@@ -28,14 +30,20 @@ export const SWITCHER_HEIGHT = 40;
 
 export function PrototypeSwitcher() {
   const { variant, setVariant } = useVariant();
+  const { kit, scheme, setLook, setScheme } = useLookState();
   const { stop } = usePlayer();
   const insets = useSafeAreaInsets();
   if (!__DEV__) return null;
   const i = VARIANTS.findIndex((v) => v.key === variant);
+  // Ticket #22: on the accepted flow (D) the arrows cycle visual directions, not flows.
+  const onLooks = variant === "D";
+  const li = LOOKS.findIndex((l) => l.key === kit.key);
   const go = (d: number) => {
+    if (onLooks) return setLook(LOOKS[(li + d + LOOKS.length) % LOOKS.length].key);
     stop();
     setVariant(VARIANTS[(i + d + VARIANTS.length) % VARIANTS.length].key);
   };
+  const label = onLooks ? `LOOK ${li + 1} · ${kit.name}` : `PROTOTYPE ${variant} · ${VARIANTS[i].name}`;
   return (
     <View
       pointerEvents="box-none"
@@ -55,10 +63,17 @@ export function PrototypeSwitcher() {
           <Text style={{ color: "white", fontSize: 18, fontWeight: "800" }}>‹</Text>
         </Pressable>
         <Text style={{ color: "white", fontSize: 13, fontWeight: "700", fontVariant: ["tabular-nums"] }}>
-          PROTOTYPE {variant} · {VARIANTS[i].name}
+          {label}
         </Text>
         <Pressable onPress={() => go(1)} hitSlop={8} style={{ paddingHorizontal: 14, height: "100%", justifyContent: "center" }}>
           <Text style={{ color: "white", fontSize: 18, fontWeight: "800" }}>›</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScheme(scheme === "dark" ? "light" : "dark")}
+          hitSlop={8}
+          style={{ paddingRight: 14, paddingLeft: 2, height: "100%", justifyContent: "center" }}
+        >
+          <Text style={{ color: "white", fontSize: 15, fontWeight: "800" }}>{scheme === "dark" ? "☾" : "☀︎"}</Text>
         </Pressable>
       </View>
     </View>

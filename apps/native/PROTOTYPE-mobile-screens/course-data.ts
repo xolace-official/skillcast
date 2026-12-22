@@ -66,7 +66,7 @@ export const listenSeconds = (l: Lesson) =>
 
 export const fmtDuration = (s: number) => {
   const m = Math.floor(s / 60);
-  const r = Math.round(s % 60);
+  const r = Math.floor(s % 60);
   return `${m}:${String(r).padStart(2, "0")}`;
 };
 
@@ -110,6 +110,46 @@ export const library: LibraryEntry[] = [
     readMinutes: 22,
     listenMinutes: 18,
     addedAgo: "Last week",
+    stub: true,
+  },
+  // More stubs for #22, so the grid shows every Skill type accent.
+  {
+    id: "frontend-design",
+    skillName: "frontend-design",
+    title: "Distinctive Frontend Design",
+    summary: "Aesthetic direction, typography and colour choices that don't read as templated defaults.",
+    skillType: "design",
+    lessons: 8,
+    modules: 3,
+    readMinutes: 26,
+    listenMinutes: 19,
+    addedAgo: "Last week",
+    stub: true,
+  },
+  {
+    id: "domain-modeling",
+    skillName: "domain-modeling",
+    title: "Domain Modeling",
+    summary: "A shared language for the codebase: glossaries, ADRs, and the words that should mean one thing.",
+    skillType: "other",
+    lessons: 5,
+    modules: 2,
+    readMinutes: 14,
+    listenMinutes: 11,
+    addedAgo: "2 weeks ago",
+    stub: true,
+  },
+  {
+    id: "convex",
+    skillName: "convex",
+    title: "Convex Functions and Schema",
+    summary: "Queries, mutations and actions, validators, indexes, and how data flows to the client.",
+    skillType: "reference",
+    lessons: 12,
+    modules: 4,
+    readMinutes: 38,
+    listenMinutes: 29,
+    addedAgo: "Last month",
     stub: true,
   },
 ];
