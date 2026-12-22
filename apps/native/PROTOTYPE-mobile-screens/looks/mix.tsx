@@ -7,7 +7,6 @@
 //   Library ............ Editorial book covers + Native's SF Symbol per Skill type + Studio's type pill
 //   Course header ...... Native's centred cover, Editorial's text (eyebrow, title, lede),
 //                        Studio's stats card, Play all button and full-width segment
-//   Buttons from Studio keep Studio's lime (Play all / Listen, row ▶, mini-player ▶)
 //   Lessons tab ........ Studio's rows ("// 01 —" headings, kicker, waveform, square ▶)
 //   Rules tab .......... Editorial's pull-quote rules
 //   Lesson, Read ....... Studio's segment, Native's Rule callout, Studio's Listing frame with
@@ -117,10 +116,6 @@ const C = {
   dark: { bg: "#16130F", fg: "#EEE6D8", muted: "#A39887", accent: "#E5937A", onAccent: "#16130F", paper: "#1F1B16", border: "#2F2A22", codeBg: "#1A1612", good: "#8CC29A", bad: "#EE8A7E" },
 };
 const useC = () => C[useScheme()];
-// Studio's lime, kept for the buttons taken from Studio (Play all / Listen, the row ▶, the mini-player ▶).
-const LIME = "#C8F560";
-const ON_LIME = "#0B0B0C";
-const limeGlow = (scheme: "light" | "dark") => (scheme === "dark" ? "0 0 22px rgba(200,245,96,0.22)" : "0 1px 0 rgba(60,80,0,0.25), 0 6px 14px -6px rgba(90,120,0,0.45)");
 
 // Per Skill type: Editorial's cover ink, Native's symbol, and a pill colour readable on the page.
 const KIND: Record<string, { ink: { light: string; dark: string }; tag: { light: string; dark: string }; symbol: SymbolViewProps["name"]; label: string }> = {
@@ -232,11 +227,11 @@ export function makeMix(type: Type): LookKit {
   }
 
   function StudioButton({ label, onPress }: { label: string; onPress: () => void }) {
-    const scheme = useScheme();
+    const c = useC();
     return (
-      <PressScale onPress={() => (tap(), onPress())} style={{ height: 48, borderRadius: 10, borderCurve: "continuous", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, backgroundColor: LIME, boxShadow: limeGlow(scheme) }}>
-        <SymbolView name="play.fill" size={13} tintColor={ON_LIME} />
-        <Text style={[T.button, { color: ON_LIME }]}>{label}</Text>
+      <PressScale onPress={() => (tap(), onPress())} className="bg-accent" style={{ height: 48, borderRadius: 10, borderCurve: "continuous", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 }}>
+        <SymbolView name="play.fill" size={13} tintColor={c.onAccent} />
+        <Text style={[T.button, { color: c.onAccent }]}>{label}</Text>
       </PressScale>
     );
   }
@@ -364,11 +359,11 @@ export function makeMix(type: Type): LookKit {
               </View>
             </View>
             <PressScale onPress={onPlay} haptic="tap" scale={0.9} hitSlop={10}>
-              <View className={current ? undefined : "border border-border bg-surface"} style={{ width: 40, height: 40, borderRadius: 10, borderCurve: "continuous", alignItems: "center", justifyContent: "center", backgroundColor: current ? LIME : undefined }}>
+              <View className={current ? "bg-accent" : "border border-border bg-surface"} style={{ width: 40, height: 40, borderRadius: 10, borderCurve: "continuous", alignItems: "center", justifyContent: "center" }}>
                 {current && p.playing ? (
-                  <LiveBars playing color={ON_LIME} n={4} h={14} w={2.5} />
+                  <LiveBars playing color={c.onAccent} n={4} h={14} w={2.5} />
                 ) : current ? (
-                  <PlayGlyph size={13} color={ON_LIME} />
+                  <PlayGlyph size={13} color={c.onAccent} />
                 ) : (
                   <SymbolView name="play.fill" size={12} tintColor={c.fg} />
                 )}
@@ -649,8 +644,8 @@ export function makeMix(type: Type): LookKit {
                   <SymbolView name="goforward.15" size={19} tintColor={c.fg} weight="semibold" />
                 </PressScale>
                 <PressScale onPress={p.toggle} haptic="tap" scale={0.86} hitSlop={10}>
-                  <View style={{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: LIME }}>
-                    <PlayGlyph size={14} color={ON_LIME} />
+                  <View className="bg-accent" style={{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" }}>
+                    <PlayGlyph size={14} color={c.onAccent} />
                   </View>
                 </PressScale>
               </View>
