@@ -95,7 +95,7 @@ After reviewing looks 1–3, the picks were combined into one layout (`looks/mix
 
 | Screen | Taken from |
 | --- | --- |
-| Palette | Editorial: paper and ink, oxblood accent, light and dark |
+| Palette | Editorial: paper and ink, oxblood accent, light and dark. Buttons taken from Studio (Play all / Listen, the row ▶, the mini-player ▶) keep Studio's lime with ink on top |
 | Library | Editorial matted book covers, plus Native's SF Symbol per Skill type on the cover and Studio's dotted type pill under it |
 | Course header | Native's centred cover (the book cover without its title), Editorial's text (eyebrow, title, italic lede), then Studio's stats card, Play all button and full-width segment |
 | Lessons tab | Studio's rows: `// 01 —` Module headings, "LESSON 01" kicker, waveform progress, square ▶ with live bars |
