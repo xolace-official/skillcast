@@ -107,3 +107,5 @@ After reviewing looks 1–3, the picks were combined into one layout (`looks/mix
 ```sh
 xcrun simctl openurl booted "skillcast://prototype-screens?variant=D&look=mix-studio&scheme=light"   # or look=mix-editorial
 ```
+
+**Colour decision:** the Mix keeps the Editorial accent (oxblood light, salmon dark) on every button. Studio's lime was tried on the Studio buttons and set aside for later, as one of the colour themes users will be able to pick.
