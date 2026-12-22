@@ -49,6 +49,8 @@ xcrun simctl openurl booted "skillcast://prototype-screens?variant=A"   # or B /
 
 # Visual design direction (#22)
 
+> **Decided: look 5, "Mix · Studio type"** (`looks/mix.tsx`, `makeMix("studio")`). The Editorial palette with the Native and Studio parts listed under "Mix" below, set in Geist and Geist Mono. Lime is not the default: it becomes one of the colour themes users can pick later.
+
 **Question** ([wayfinder ticket #22](https://github.com/xolace-official/skillcast/issues/22)): what does the accepted variant D flow look like? That covers type and fonts (code in Listings included), colour (Skill type accents, Listing verdicts, light and dark), the Library tile and Course cover, spacing and density, the player controls and mini-player, and how much is HeroUI Native's default theme.
 
 **Plan:** three *looks* on variant D. The flow and behaviour are unchanged, and each look redraws the screens through one slot contract, `looks/kit.tsx`. On variant D the pink bar's arrows cycle the looks, and ☀︎ / ☾ toggles light and dark. Every look has both schemes.
