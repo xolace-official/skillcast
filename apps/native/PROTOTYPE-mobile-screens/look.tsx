@@ -11,10 +11,11 @@ import { Uniwind } from "uniwind";
 
 import { editorial } from "./looks/editorial";
 import { type LookKey, LookCtx, type Scheme } from "./looks/kit";
+import { mixEditorial, mixStudio } from "./looks/mix";
 import { native } from "./looks/native";
 import { studio } from "./looks/studio";
 
-export const LOOKS = [native, editorial, studio];
+export const LOOKS = [native, editorial, studio, mixEditorial, mixStudio];
 
 export function LookProvider({ initialLook, initialScheme, children }: PropsWithChildren<{ initialLook?: string; initialScheme?: string }>) {
   const system = useColorScheme() === "dark" ? "dark" : "light";

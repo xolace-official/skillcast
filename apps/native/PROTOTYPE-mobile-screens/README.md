@@ -86,3 +86,24 @@ The fonts load at runtime (`useFonts`), so the existing dev build works and no r
 - Custom HeroUI themes are `@variant` blocks in `global.css`, registered with `extraThemes` in `metro.config.js` and switched with `Uniwind.setTheme`. Navigation headers still need hex colours, through `ThemeProvider` (see #14's finding).
 - The variable Satoshi and Sentient TTFs take `fontWeight` directly on iOS. Geist from `@expo-google-fonts` needs one family name per weight.
 - The Listen labels show estimated durations (such as 2:00) while the real audio is 1:06, because every Lesson plays the one file.
+
+## Mix (looks 4 and 5)
+
+After reviewing looks 1–3, the picks were combined into one layout (`looks/mix.tsx`). It comes in two type settings so the fonts can be compared directly: **look 4** uses Editorial type (Sentient and Satoshi), **look 5** uses Studio type (Geist and Geist Mono). Everything else is identical.
+
+![mix contact sheet](shots/mix-contact-sheet.jpg)
+
+| Screen | Taken from |
+| --- | --- |
+| Palette | Editorial: paper and ink, oxblood accent, light and dark |
+| Library | Editorial matted book covers, plus Native's SF Symbol per Skill type on the cover and Studio's dotted type pill under it |
+| Course header | Native's centred cover (the book cover without its title), Editorial's text (eyebrow, title, italic lede), then Studio's stats card, Play all button and full-width segment |
+| Lessons tab | Studio's rows: `// 01 —` Module headings, "LESSON 01" kicker, waveform progress, square ▶ with live bars |
+| Rules tab | Editorial's pull-quote Rules |
+| Lesson, Read | Studio's full-width segment, Native's Rule callout, Studio's Listing frame with Native's verdict symbols (✓ Good, ✕ Avoid) |
+| Lesson, Listen | Native's player (cover, scrubber that grows while dragged, transport, Listing chips) and the highlighted transcript |
+| Not specified, chosen to fit | Editorial's Lesson title block, Studio's Sources line, Previous / Next and mini-player (with a small cover thumbnail) |
+
+```sh
+xcrun simctl openurl booted "skillcast://prototype-screens?variant=D&look=mix-studio&scheme=light"   # or look=mix-editorial
+```

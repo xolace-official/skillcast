@@ -9,7 +9,7 @@ import type { CodeBlock, LibraryEntry, Lesson, Module, Rule, SourceRef } from ".
 import { usePlayer } from "../player";
 
 export type Scheme = "light" | "dark";
-export type LookKey = "native" | "editorial" | "studio";
+export type LookKey = "native" | "editorial" | "studio" | "mix-editorial" | "mix-studio";
 export type Mode = "read" | "listen";
 
 export type LookKit = {
