@@ -1,0 +1,415 @@
+{
+ "tdd": [
+  {
+   "t": 8002,
+   "kind": "course",
+   "title": "Test-Driven Development: Tests Worth Keeping"
+  },
+  {
+   "t": 9550,
+   "kind": "rule"
+  },
+  {
+   "t": 10692,
+   "kind": "rule"
+  },
+  {
+   "t": 11608,
+   "kind": "rule"
+  },
+  {
+   "t": 12493,
+   "kind": "rule"
+  },
+  {
+   "t": 13684,
+   "kind": "rule"
+  },
+  {
+   "t": 14731,
+   "kind": "rule"
+  },
+  {
+   "t": 15746,
+   "kind": "rule"
+  },
+  {
+   "t": 16688,
+   "kind": "rule"
+  },
+  {
+   "t": 17595,
+   "kind": "rule"
+  },
+  {
+   "t": 18844,
+   "kind": "rule"
+  },
+  {
+   "t": 19688,
+   "kind": "rule"
+  },
+  {
+   "t": 20978,
+   "kind": "module",
+   "title": "Good Tests and Where They Go"
+  },
+  {
+   "t": 21445,
+   "kind": "lesson",
+   "title": "Orientation: What This Skill Does"
+  },
+  {
+   "t": 27499,
+   "kind": "lesson",
+   "title": "What a Good Test Is"
+  },
+  {
+   "t": 37498,
+   "kind": "lesson",
+   "title": "Seams: Where Tests Go"
+  },
+  {
+   "t": 46147,
+   "kind": "module",
+   "title": "Anti-Patterns and Mocking"
+  },
+  {
+   "t": 46745,
+   "kind": "lesson",
+   "title": "Implementation-Coupled Tests"
+  },
+  {
+   "t": 58046,
+   "kind": "lesson",
+   "title": "Tautological Tests"
+  },
+  {
+   "t": 67290,
+   "kind": "lesson",
+   "title": "When and How to Mock"
+  },
+  {
+   "t": 78997,
+   "kind": "module",
+   "title": "Running the Loop"
+  },
+  {
+   "t": 79395,
+   "kind": "lesson",
+   "title": "Vertical Slices and the Rules of the Loop"
+  },
+  {
+   "t": 88359,
+   "kind": "end"
+  }
+ ],
+ "shadcn": [
+  {
+   "t": 37657,
+   "kind": "course",
+   "title": "Building UI with shadcn/ui: Components, Styling, and the CLI"
+  },
+  {
+   "t": 39583,
+   "kind": "rule"
+  },
+  {
+   "t": 41034,
+   "kind": "rule"
+  },
+  {
+   "t": 41934,
+   "kind": "rule"
+  },
+  {
+   "t": 42986,
+   "kind": "rule"
+  },
+  {
+   "t": 43992,
+   "kind": "rule"
+  },
+  {
+   "t": 45184,
+   "kind": "rule"
+  },
+  {
+   "t": 46185,
+   "kind": "rule"
+  },
+  {
+   "t": 47537,
+   "kind": "rule"
+  },
+  {
+   "t": 48934,
+   "kind": "rule"
+  },
+  {
+   "t": 50135,
+   "kind": "rule"
+  },
+  {
+   "t": 51347,
+   "kind": "rule"
+  },
+  {
+   "t": 52537,
+   "kind": "rule"
+  },
+  {
+   "t": 53536,
+   "kind": "rule"
+  },
+  {
+   "t": 54489,
+   "kind": "rule"
+  },
+  {
+   "t": 55635,
+   "kind": "rule"
+  },
+  {
+   "t": 56786,
+   "kind": "rule"
+  },
+  {
+   "t": 57735,
+   "kind": "rule"
+  },
+  {
+   "t": 58838,
+   "kind": "rule"
+  },
+  {
+   "t": 60035,
+   "kind": "rule"
+  },
+  {
+   "t": 61135,
+   "kind": "rule"
+  },
+  {
+   "t": 62236,
+   "kind": "rule"
+  },
+  {
+   "t": 63484,
+   "kind": "rule"
+  },
+  {
+   "t": 64535,
+   "kind": "rule"
+  },
+  {
+   "t": 65840,
+   "kind": "rule"
+  },
+  {
+   "t": 67390,
+   "kind": "rule"
+  },
+  {
+   "t": 68634,
+   "kind": "rule"
+  },
+  {
+   "t": 69885,
+   "kind": "rule"
+  },
+  {
+   "t": 70985,
+   "kind": "rule"
+  },
+  {
+   "t": 71986,
+   "kind": "rule"
+  },
+  {
+   "t": 72785,
+   "kind": "rule"
+  },
+  {
+   "t": 74287,
+   "kind": "rule"
+  },
+  {
+   "t": 75286,
+   "kind": "rule"
+  },
+  {
+   "t": 76435,
+   "kind": "rule"
+  },
+  {
+   "t": 77635,
+   "kind": "rule"
+  },
+  {
+   "t": 78784,
+   "kind": "rule"
+  },
+  {
+   "t": 79634,
+   "kind": "rule"
+  },
+  {
+   "t": 80485,
+   "kind": "rule"
+  },
+  {
+   "t": 81341,
+   "kind": "rule"
+  },
+  {
+   "t": 81988,
+   "kind": "rule"
+  },
+  {
+   "t": 82934,
+   "kind": "rule"
+  },
+  {
+   "t": 84253,
+   "kind": "rule"
+  },
+  {
+   "t": 85285,
+   "kind": "rule"
+  },
+  {
+   "t": 86435,
+   "kind": "rule"
+  },
+  {
+   "t": 87985,
+   "kind": "module",
+   "title": "Getting Started with shadcn/ui"
+  },
+  {
+   "t": 88484,
+   "kind": "lesson",
+   "title": "Orientation: What This Skill Does"
+  },
+  {
+   "t": 97244,
+   "kind": "lesson",
+   "title": "Reading Your Project Context"
+  },
+  {
+   "t": 109685,
+   "kind": "lesson",
+   "title": "Principles and Choosing Components"
+  },
+  {
+   "t": 123133,
+   "kind": "module",
+   "title": "Styling the shadcn Way"
+  },
+  {
+   "t": 123735,
+   "kind": "lesson",
+   "title": "Semantic Colors, Variants, and className"
+  },
+  {
+   "t": 137335,
+   "kind": "lesson",
+   "title": "Spacing, Sizing, and Class Utilities"
+  },
+  {
+   "t": 148034,
+   "kind": "module",
+   "title": "Theming and Customization"
+  },
+  {
+   "t": 148485,
+   "kind": "lesson",
+   "title": "CSS Variables, Dark Mode, and Themes"
+  },
+  {
+   "t": 165032,
+   "kind": "lesson",
+   "title": "Custom Colors and Extending Components"
+  },
+  {
+   "t": 181383,
+   "kind": "module",
+   "title": "Building Forms"
+  },
+  {
+   "t": 181882,
+   "kind": "lesson",
+   "title": "Field Layout and Validation States"
+  },
+  {
+   "t": 194782,
+   "kind": "lesson",
+   "title": "Input Groups, Toggle Groups, and Fieldsets"
+  },
+  {
+   "t": 213038,
+   "kind": "module",
+   "title": "Composing Components Correctly"
+  },
+  {
+   "t": 213431,
+   "kind": "lesson",
+   "title": "Compound Component Structure"
+  },
+  {
+   "t": 229232,
+   "kind": "lesson",
+   "title": "Components Over Custom Markup"
+  },
+  {
+   "t": 240682,
+   "kind": "lesson",
+   "title": "Working with Icons"
+  },
+  {
+   "t": 252832,
+   "kind": "module",
+   "title": "Base vs Radix"
+  },
+  {
+   "t": 253291,
+   "kind": "lesson",
+   "title": "Custom Triggers: asChild vs render"
+  },
+  {
+   "t": 266831,
+   "kind": "lesson",
+   "title": "Select, ToggleGroup, Slider, and Accordion Differences"
+  },
+  {
+   "t": 291638,
+   "kind": "module",
+   "title": "The shadcn CLI and Workflow"
+  },
+  {
+   "t": 292179,
+   "kind": "lesson",
+   "title": "Creating Projects with init, Templates, and Presets"
+  },
+  {
+   "t": 307582,
+   "kind": "lesson",
+   "title": "Finding, Documenting, and Adding Components"
+  },
+  {
+   "t": 326580,
+   "kind": "lesson",
+   "title": "Choosing Registries and Reviewing What You Add"
+  },
+  {
+   "t": 338330,
+   "kind": "lesson",
+   "title": "Updating Components and Switching Presets"
+  },
+  {
+   "t": 351165,
+   "kind": "end"
+  }
+ ]
+}
