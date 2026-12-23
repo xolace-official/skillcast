@@ -18,10 +18,14 @@ _Avoid_: Reference, doc, attachment
 The kind of knowledge a Skill holds, such as best practices, workflow or design.
 _Avoid_: Category, genre
 
+**Origin**:
+Where a Skill is installed from: the user's personal Skills, a named plugin, or a named project. A Skill's name and Origin together say whether two Skills are the same one.
+_Avoid_: Source, location, scope
+
 ### Course
 
 **Course**:
-The learning material generated from one Skill, owned by the one user who generated it. Two users with the same Skill each have their own Course.
+The learning material generated from one Skill, owned by the one user who generated it. A user has at most one Course per Skill, and two users with the same Skill each have their own.
 _Avoid_: Cast, lesson plan, guide
 
 **Module**:
