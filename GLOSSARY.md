@@ -22,6 +22,14 @@ _Avoid_: Category, genre
 Where a Skill is installed from: the user's personal Skills, a named plugin, or a named project. A Skill's name and Origin together say whether two Skills are the same one.
 _Avoid_: Source, location, scope
 
+**Topic**:
+One distinct thing a developer could learn from a Skill and use without the agent. A Course teaches its Skill's Topics.
+_Avoid_: Subject, learning point, takeaway
+
+**Agent mechanics**:
+The parts of a Skill that only matter to the agent, such as which files to load, tool syntax, report templates and how the agent should behave. A Course leaves them out, apart from its Orientation.
+_Avoid_: Plumbing, procedure, boilerplate
+
 ### Course
 
 **Course**:
