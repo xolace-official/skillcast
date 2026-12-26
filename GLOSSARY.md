@@ -51,5 +51,5 @@ The set of Courses in one user's account, as shown in the mobile app.
 _Avoid_: Collection, shelf, feed
 
 **Listening allowance**:
-How many characters of Listening script one user may play as audio each month. Each Lesson's audio counts once, the first time the user plays it.
+How many characters of Listening script one user may play as audio each month. Each Lesson's audio counts once, when it is first prepared for that user.
 _Avoid_: Audio cap, quota, credits
