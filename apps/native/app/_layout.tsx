@@ -1,44 +1,47 @@
 import "@/global.css";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import { Stack } from "expo-router";
+import { ThemeProvider } from "expo-router/react-navigation";
 import { HeroUINativeProvider } from "heroui-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 
-import { AppThemeProvider } from "@/contexts/app-theme-context";
+import { useFollowSystemTheme } from "@/lib/theme";
 
 import { ENV } from "../src/env";
-
-export const unstable_settings = {
-	anchor: "(drawer)",
-};
 
 const convex = new ConvexReactClient(ENV.EXPO_PUBLIC_CONVEX_URL, {
 	unsavedChangesWarning: false,
 });
 
-function StackLayout() {
-	return (
-		<Stack screenOptions={{}}>
-			<Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-			<Stack.Screen
-				name="modal"
-				options={{ title: "Modal", presentation: "modal" }}
-			/>
-		</Stack>
-	);
-}
+export default function RootLayout() {
+	const navigationTheme = useFollowSystemTheme();
+	const { background, primary, text } = navigationTheme.colors;
 
-export default function Layout() {
 	return (
 		<ConvexProvider client={convex}>
 			<GestureHandlerRootView style={{ flex: 1 }}>
 				<KeyboardProvider>
-					<AppThemeProvider>
-						<HeroUINativeProvider>
-							<StackLayout />
-						</HeroUINativeProvider>
-					</AppThemeProvider>
+					<HeroUINativeProvider>
+						<ThemeProvider value={navigationTheme}>
+							<Stack
+								screenOptions={{
+									contentStyle: { backgroundColor: background },
+									headerBackButtonDisplayMode: "minimal",
+									headerShadowVisible: false,
+									headerTintColor: primary,
+									headerTitleStyle: {
+										color: text,
+										fontFamily: "Geist-SemiBold",
+									},
+									headerLargeTitleStyle: {
+										color: text,
+										fontFamily: "Geist-Bold",
+									},
+								}}
+							/>
+						</ThemeProvider>
+					</HeroUINativeProvider>
 				</KeyboardProvider>
 			</GestureHandlerRootView>
 		</ConvexProvider>

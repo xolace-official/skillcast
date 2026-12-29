@@ -13,6 +13,7 @@ const config = getDefaultConfig(__dirname);
 const uniwindConfig = withUniwindConfig(wrapWithReanimatedMetroConfig(config), {
 	cssEntryFile: "./global.css",
 	dtsFile: "./uniwind-types.d.ts",
+	extraThemes: ["skillcast-light", "skillcast-dark"],
 });
 
 module.exports = withVarlockMetroConfig(uniwindConfig);

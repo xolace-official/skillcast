@@ -41,7 +41,7 @@ pnpm run dev
 ```
 
 Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
-From `apps/native`, run the `ios` script for iOS or the `android` script for Android to build and launch the app. See [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/) for device setup.
+The mobile app is iPhone only. From `apps/native`, run the `ios` script to build and launch it on a simulator. This makes the development variant, "Skillcast Dev", which installs beside the real app. After changing `app.json` or `app.config.ts`, run `pnpm run prebuild --clean` first. See [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/) for device setup.
 Your app will connect to the Convex cloud backend automatically.
 
 ## UI Customization
