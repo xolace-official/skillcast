@@ -10,6 +10,7 @@
 		"dev": "turbo run dev",
 		"build": "turbo run build",
 		"check-types": "turbo run check-types",
+		"test": "turbo run test",
 		"dev:native": "turbo run dev -F native --",
 		"dev:web": "turbo run dev -F web --",
 		"dev:server": "turbo run dev -F @skillcast/backend --",
@@ -23,7 +24,8 @@
 		"deploy:check": "pnpm dlx vercel deploy --dry",
 		"env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/",
 		"postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/",
-		"check": "biome check --write ."
+		"check": "biome check --write .",
+		"lint": "biome ci ."
 	},
 	"dependencies": {
 		"zod": "catalog:"

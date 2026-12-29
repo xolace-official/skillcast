@@ -113,6 +113,7 @@ skillcast/
 ├── packages/
 │   ├── ui/          # Shared shadcn/ui components and styles
 │   ├── backend/     # Convex backend functions and schema
+│   ├── contracts/   # The Course schema, checkCourse(), minutes and test fixtures
 ```
 
 ## Available Scripts
@@ -123,6 +124,8 @@ skillcast/
 - `pnpm run dev:setup`: Setup and configure your Convex project
 - `pnpm run check-types`: Check TypeScript types across all apps
 - `pnpm run dev:native`: Start the React Native/Expo development server
+- `pnpm run test`: Run every package's tests
+- `pnpm run lint`: Check formatting and linting without changing files, as the pull request check does
 - `pnpm run check`: Run Biome formatting and linting
 - `pnpm run deploy:setup`: Link this repo to a Vercel project (first-time setup)
 - `pnpm run dev:vercel`: Run the Vercel Services dev environment locally
