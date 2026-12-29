@@ -4,7 +4,7 @@ The CLI generates every Course by running the user's own, unmodified `claude` bi
 
 ## Considered Options
 
-- **Agent SDK with `pathToClaudeCodeExecutable`** (what T3 Code does). Technically equivalent, but the SDK is named in the prohibition. Boris Cherny's tweet of 3 Apr 2026 says subscriptions can be used by "personal local tools that use or wrap ... Claude Code headless and Agent SDK", so the SDK is an acceptable swap later if print mode proves limiting. That tweet is informal and speaks of *personal* tools, so it doesn't replace written approval.
+- **Agent SDK with `pathToClaudeCodeExecutable`** (what T3 Code does). Technically equivalent, but the SDK is named in the prohibition. Boris Cherny's tweet of 3 Apr 2026 says subscriptions can be used by "personal local tools that use or wrap ... Claude Code headless and Agent SDK", so the SDK is an acceptable swap later if print mode proves limiting. That tweet is informal and speaks of _personal_ tools, so it doesn't replace written approval.
 - **User's own API key through the Messages API.** Clean on terms, but it drops the bring-your-own-subscription premise. It stays available anyway: if the user's `claude` is signed in with an API key, the same code path uses it.
 
 ## Consequences
