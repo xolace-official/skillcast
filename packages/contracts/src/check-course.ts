@@ -130,18 +130,28 @@ export function checkCourse({
 	return findings;
 }
 
+const FENCE = /```|~~~/;
+
 function hasFencedCode(markdown: string) {
-	return /```|^\s*~~~/m.test(markdown);
+	return FENCE.test(markdown);
 }
 
 // Each pattern needs Markdown's own spacing, so that spoken text such as "3 * 4", "#1"
 // or "__init__" passes. A false match would cost the user a repair or the whole run.
 const MARKDOWN: [name: string, pattern: RegExp][] = [
+	["fenced code", FENCE],
 	["code marks", /`/],
-	["bold", /\*\*/],
-	["italics", /(?<![\w*])\*[^\s*](?:[^*\n]*[^\s*])?\*(?![\w*])/],
+	["bold", /\*\*[^\s*][^\n]*?\*\*|(?<!\w)__[^\s_][^_\n]*\s[^_\n]*__(?!\w)/],
+	[
+		"italics",
+		/(?<![\w*])\*[^\s*](?:[^*\n]*[^\s*])?\*(?![\w*])|(?<!\w)_[^\s_](?:[^_\n]*[^\s_])?_(?!\w)/,
+	],
+	["strikethrough", /~~[^\s~]/],
+	["a horizontal rule", /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/m],
 	["a heading", /^\s*#{1,6}\s/m],
-	["a list", /^\s*(?:[-*+]|\d{1,3}[.)])\s/m],
+	["a list", /^\s*[-*+]\s/m],
+	// Two items, because one line of speech can start with "12. ".
+	["a numbered list", /^\s*\d{1,3}[.)]\s[\s\S]*^\s*\d{1,3}[.)]\s/m],
 	["a link", /\[[^\]\n]+\]\([^)\n]+\)/],
 	["a quote", /^\s*>/m],
 	["a table", /^\s*\|/m],

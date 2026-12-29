@@ -1,10 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { brokenCourses, validUpload } from "./fixtures";
-import {
-	type CourseUpload,
-	checkCourse,
-	CourseUpload as Schema,
-} from "./index";
+import { CourseUpload, checkCourse } from "./index";
 
 /** The findings for `validUpload` after one change. */
 function findingsAfter(change: (upload: CourseUpload) => void) {
@@ -30,13 +26,13 @@ describe("the nine broken Courses", () => {
 	});
 
 	test.each(brokenCourses)("$title", ({ upload, caughtBy, where }) => {
-		const parsed = Schema.safeParse(upload);
+		const parsed = CourseUpload.safeParse(upload);
 		if (caughtBy === "schema") {
 			expect(parsed.error?.issues.map((i) => i.path.join("."))).toEqual([
 				where,
 			]);
 		} else {
-			expect(checkCourse(Schema.parse(upload))).toEqual([
+			expect(checkCourse(CourseUpload.parse(upload))).toEqual([
 				{ level: "error", where, message: expect.any(String) },
 			]);
 		}
@@ -115,10 +111,13 @@ test("every problem is reported, not just the first", () => {
 	expect(findings).toHaveLength(3);
 });
 
-test("fenced code with tildes counts as fenced code", () => {
+test.each([
+	["on its own lines", "Run:\n\n~~~\nls\n~~~"],
+	["inside a list item", "- ~~~\n  ls\n  ~~~"],
+])("a tilde fence %s counts as fenced code", (_name, markdown) => {
 	const findings = findingsAfter(({ course }) => {
 		const block = course.modules[0]?.lessons[0]?.blocks[0];
-		if (block?.kind === "prose") block.markdown = "Run:\n\n~~~\nls\n~~~";
+		if (block?.kind === "prose") block.markdown = markdown;
 	});
 	expect(findings.map((f) => f.where)).toEqual([
 		'Lesson "orientation", block 1',
@@ -135,6 +134,11 @@ describe("Listening script", () => {
 		["inline code", "Call `render` first."],
 		["bold", "This is **important**."],
 		["italics", "This is *important* too."],
+		["a tilde fence", "Run this.\n~~~\nls\n~~~"],
+		["underscore bold", "This is __very important__."],
+		["underscore italics", "This is _important_ too."],
+		["strikethrough", "This is ~~wrong~~ right."],
+		["a horizontal rule", "One part.\n\n---\n\nAnother."],
 		["a heading", "Intro.\n\n## Next"],
 		["a bullet list", "Remember:\n- first\n- second"],
 		["a numbered list", "Remember:\n1. first\n2. second"],
@@ -154,6 +158,8 @@ describe("Listening script", () => {
 	test.each([
 		"It's 3 * 4 * 5, roughly. That's the #1 mistake - and a common one.",
 		"In 2024. Then again, version 2.0 came later (and it was better).",
+		"2 ** 3 is eight, and so is 2**3.",
+		"The answer was\n12. That surprised everyone.",
 		"Open the snake_case_name file, or __init__, and look at A > B.",
 	])("plain speech is not Markdown: %s", (section) => {
 		expect(findingsForScript(section)).toEqual([]);

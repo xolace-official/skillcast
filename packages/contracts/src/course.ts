@@ -97,7 +97,7 @@ export const Lesson = z.strictObject({
 			.array(z.string())
 			.min(1)
 			.describe(
-				"The Lesson rewritten to be heard, split at paragraph boundaries into sections of at most 4,000 characters. Plain spoken text: no markdown, no code read out symbol by symbol.",
+				`The Lesson rewritten to be heard, split at paragraph boundaries into sections of at most ${MAX_LISTENING_SECTION_CHARACTERS} characters. Plain spoken text: no markdown, no code read out symbol by symbol.`,
 			),
 	}),
 });

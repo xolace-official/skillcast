@@ -21,7 +21,8 @@ export function minutes(course: GeneratedCourse, lesson?: Lesson): Minutes {
 			if (block.kind === "prose") {
 				words += countWords(block.markdown);
 			} else if (block.kind === "code") {
-				words += block.code.split("\n").length * READING_WORDS_PER_CODE_LINE;
+				words +=
+					block.code.trimEnd().split("\n").length * READING_WORDS_PER_CODE_LINE;
 			} else if (block.kind === "rule") {
 				const rule = rules.get(block.ruleId);
 				if (rule) words += countWords(`${rule.statement} ${rule.rationale}`);

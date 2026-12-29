@@ -59,6 +59,13 @@ test("a code line counts as three words", () => {
 	expect(minutes(course(long), long).reading).toBe(2);
 });
 
+test("a trailing newline in code isn't another line", () => {
+	const block = { ...code(1), code: "x\n" };
+	const long = lesson("long", [prose(295), block], "a");
+	// 298 words is 1.49 minutes; a second code line would make it 1.505.
+	expect(minutes(course(long), long).reading).toBe(1);
+});
+
 test("a rule block counts the Rule's statement and rationale", () => {
 	const long = lesson(
 		"long",
