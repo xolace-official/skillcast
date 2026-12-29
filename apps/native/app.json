@@ -1,42 +1,41 @@
 {
 	"expo": {
-		"name": "skillcast",
+		"name": "Skillcast",
 		"slug": "skillcast",
 		"version": "1.0.0",
+		"platforms": ["ios"],
 		"orientation": "portrait",
 		"icon": "./assets/images/icon.png",
 		"scheme": "skillcast",
 		"userInterfaceStyle": "automatic",
 		"ios": {
-			"supportsTablet": true,
-			"bundleIdentifier": "com.anonymous.skillcast"
-		},
-		"android": {
-			"adaptiveIcon": {
-				"backgroundColor": "#E6F4FE",
-				"foregroundImage": "./assets/images/android-icon-foreground.png",
-				"backgroundImage": "./assets/images/android-icon-background.png",
-				"monochromeImage": "./assets/images/android-icon-monochrome.png"
-			},
-			"predictiveBackGestureEnabled": false,
-			"package": "com.anonymous.skillcast"
-		},
-		"web": {
-			"bundler": "metro",
-			"output": "static",
-			"favicon": "./assets/images/favicon.png"
+			"supportsTablet": false
 		},
 		"plugins": [
 			"expo-router",
+			[
+				"expo-font",
+				{
+					"fonts": [
+						"./node_modules/@expo-google-fonts/geist/400Regular/Geist_400Regular.ttf",
+						"./node_modules/@expo-google-fonts/geist/500Medium/Geist_500Medium.ttf",
+						"./node_modules/@expo-google-fonts/geist/600SemiBold/Geist_600SemiBold.ttf",
+						"./node_modules/@expo-google-fonts/geist/700Bold/Geist_700Bold.ttf",
+						"./node_modules/@expo-google-fonts/geist-mono/400Regular/GeistMono_400Regular.ttf",
+						"./node_modules/@expo-google-fonts/geist-mono/500Medium/GeistMono_500Medium.ttf",
+						"./node_modules/@expo-google-fonts/geist-mono/600SemiBold/GeistMono_600SemiBold.ttf"
+					]
+				}
+			],
 			[
 				"expo-splash-screen",
 				{
 					"image": "./assets/images/splash-icon.png",
 					"imageWidth": 200,
 					"resizeMode": "contain",
-					"backgroundColor": "#ffffff",
+					"backgroundColor": "#F5F0E6",
 					"dark": {
-						"backgroundColor": "#000000"
+						"backgroundColor": "#16130F"
 					}
 				}
 			]

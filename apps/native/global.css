@@ -1,3 +1,182 @@
 @import "tailwindcss";
 @import "uniwind";
 @import "heroui-native/styles";
+
+/*
+ * The Skillcast design. Values come from the visual design decision and its prototype:
+ * https://github.com/xolace-official/skillcast/issues/22#issuecomment-7962725310
+ */
+
+/* Geist has one family per weight, so a weight class picks a family. HeroUI reads these too. */
+@theme {
+	--font-normal: "Geist-Regular";
+	--font-medium: "Geist-Medium";
+	--font-semibold: "Geist-SemiBold";
+	--font-bold: "Geist-Bold";
+	--font-mono: "GeistMono-Regular";
+	--font-mono-medium: "GeistMono-Medium";
+	--font-mono-semibold: "GeistMono-SemiBold";
+}
+
+@theme inline static {
+	--color-code: var(--code-background);
+}
+
+/*
+ * The app's own themes, which lib/theme.ts picks between. A new colour theme is another pair here,
+ * registered in metro.config.js.
+ * Good and avoid are HeroUI's success and danger. HeroUI's Skeleton and PressableFeedback only treat a
+ * theme named exactly "dark" as dark, so pass them colours.
+ */
+@layer theme {
+	:root {
+		/* Unused, but Uniwind wants every theme to have the same variables. */
+		@variant light {
+			--code-background: var(--surface);
+		}
+		@variant dark {
+			--code-background: var(--surface);
+		}
+
+		@variant skillcast-light {
+			--background: #f5f0e6;
+			--foreground: #1e1a15;
+			--surface: #fbf8f2;
+			--surface-foreground: #1e1a15;
+			--surface-secondary: #eee7da;
+			--surface-secondary-foreground: #1e1a15;
+			--surface-tertiary: #e6ddcc;
+			--surface-tertiary-foreground: #1e1a15;
+			--overlay: #fbf8f2;
+			--overlay-foreground: #1e1a15;
+			--backdrop: rgba(0, 0, 0, 0.2);
+			--muted: #7b7166;
+			--default: #eee7da;
+			--default-foreground: #1e1a15;
+			--fill: color-mix(in oklab, #1e1a15 4.5%, transparent);
+			--fill-hover: color-mix(in oklab, #1e1a15 7%, transparent);
+			--accent: #a23a2c;
+			--accent-foreground: #fbf8f2;
+			--field-background: #fbf8f2;
+			--field-foreground: #1e1a15;
+			--field-placeholder: #7b7166;
+			--field-border: transparent;
+			--success: #3e7b4f;
+			--success-foreground: #fbf8f2;
+			--warning: #a8701a;
+			--warning-foreground: #1e1a15;
+			--danger: #b03a2e;
+			--danger-foreground: #fbf8f2;
+			--segment: #e6ddcc;
+			--segment-foreground: #1e1a15;
+			--border: #e2d9c8;
+			--separator: #cfc4b0;
+			--focus: #a23a2c;
+			--link: #1e1a15;
+			--code-background: #fdfbf6;
+			--surface-shadow:
+				0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+			--overlay-shadow:
+				0 2px 8px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.05);
+			--field-shadow:
+				0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+		}
+
+		@variant skillcast-dark {
+			--background: #16130f;
+			--foreground: #eee6d8;
+			--surface: #1f1b16;
+			--surface-foreground: #eee6d8;
+			--surface-secondary: #29241d;
+			--surface-secondary-foreground: #eee6d8;
+			--surface-tertiary: #322c24;
+			--surface-tertiary-foreground: #eee6d8;
+			--overlay: #1f1b16;
+			--overlay-foreground: #eee6d8;
+			--backdrop: rgba(0, 0, 0, 0.2);
+			--muted: #a39887;
+			--default: #29241d;
+			--default-foreground: #eee6d8;
+			--fill: color-mix(in oklab, #eee6d8 9%, transparent);
+			--fill-hover: color-mix(in oklab, #eee6d8 12%, transparent);
+			--accent: #e5937a;
+			--accent-foreground: #16130f;
+			--field-background: #1f1b16;
+			--field-foreground: #eee6d8;
+			--field-placeholder: #a39887;
+			--field-border: transparent;
+			--success: #8cc29a;
+			--success-foreground: #16130f;
+			--warning: #e2b86b;
+			--warning-foreground: #16130f;
+			--danger: #ee8a7e;
+			--danger-foreground: #16130f;
+			--segment: #322c24;
+			--segment-foreground: #eee6d8;
+			--border: #2f2a22;
+			--separator: #4a4237;
+			--focus: #e5937a;
+			--link: #eee6d8;
+			--code-background: #1a1612;
+			--surface-shadow:
+				0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+			--overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+			--field-shadow:
+				0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+		}
+	}
+}
+
+/* Type */
+@utility type-course-title {
+	font-family: var(--font-semibold);
+	font-size: 31px;
+	line-height: 35px;
+	letter-spacing: -1px;
+}
+
+@utility type-lesson-title {
+	font-family: var(--font-semibold);
+	font-size: 26px;
+	line-height: 31px;
+	letter-spacing: -0.7px;
+}
+
+@utility type-reading {
+	font-family: var(--font-normal);
+	font-size: 16px;
+	line-height: 26px;
+	letter-spacing: -0.1px;
+}
+
+@utility type-listening-script {
+	font-family: var(--font-medium);
+	font-size: 19px;
+	line-height: 28px;
+	letter-spacing: -0.3px;
+}
+
+@utility type-label {
+	font-family: var(--font-mono-medium);
+	font-size: 10.5px;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+}
+
+@utility type-button {
+	font-family: var(--font-mono-semibold);
+	font-size: 12.5px;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+}
+
+@utility type-code {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 20px;
+}
+
+/* Apple's smooth corners. Use with a rounded-* class. */
+@utility corner-continuous {
+	border-curve: continuous;
+}

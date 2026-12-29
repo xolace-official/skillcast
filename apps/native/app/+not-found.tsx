@@ -1,32 +1,23 @@
-import { Link, Stack } from "expo-router";
-import { Button, Surface } from "heroui-native";
+import { Stack, useRouter } from "expo-router";
 import { Text, View } from "react-native";
 
-import { Container } from "@/components/container";
+import { Button } from "@/components/button";
 
 export default function NotFoundScreen() {
+	const router = useRouter();
+
 	return (
-		<>
-			<Stack.Screen options={{ title: "Not Found" }} />
-			<Container>
-				<View className="flex-1 items-center justify-center p-4">
-					<Surface
-						variant="secondary"
-						className="max-w-sm items-center rounded-lg p-6"
-					>
-						<Text className="mb-3 text-4xl">🤔</Text>
-						<Text className="text-foreground mb-1 text-lg font-medium">
-							Page Not Found
-						</Text>
-						<Text className="text-muted mb-4 text-center text-sm">
-							The page you're looking for doesn't exist.
-						</Text>
-						<Link href="/" asChild>
-							<Button size="sm">Go Home</Button>
-						</Link>
-					</Surface>
-				</View>
-			</Container>
-		</>
+		<View className="flex-1 justify-center gap-6 px-5">
+			<Stack.Screen options={{ title: "" }} />
+			<View className="gap-3">
+				<Text className="type-lesson-title text-foreground">
+					This page doesn't exist
+				</Text>
+				<Text className="type-reading text-muted">
+					The link may be old or mistyped.
+				</Text>
+			</View>
+			<Button label="Go to Library" onPress={() => router.replace("/")} />
+		</View>
 	);
 }
